@@ -1,18 +1,20 @@
-FastWhirl | Ultra-fast training for in-hand reorientation
+FastWhirl: Accelerating and Stabilizing Policy Learning for In-Hand Manipulation
 
 Full code for policy training and system identification
 https://github.com/JiajuYin/FastWhirl
 Clone with --recurse-submodules to include RevoSysID. Repository permissions apply.
 
-Selected excerpts from separate physical trials on nine objects, shown at recorded speed. Each target is shown from the same viewpoint as its corresponding camera. A green frame indicates that the object reached the target according to the pose tracker. The two views are aligned at target changes. The screen recordings and side camera were recorded on different clocks. The demonstrations illustrate individual turns and do not estimate a success rate.
+In the film, the nine physical objects are grouped by shape. All physical object shots use the side camera and its own target inset. A green border marks a tracker-confirmed arrival at one target. These selected turns are shown at recorded speed. A complete hardware trial lasts up to 20 s and requires at least three consecutive goals and no drop. The clips illustrate individual goals only.
 
-FastWhirl reached a 90% training score in simulation in 28.7 minutes on a 65 mm sphere and in 3.09 hours on average for multi-object training. Both timings use one RTX 5090 and exclude hardware setup. The yellow camera shows a separate simulated rollout played in slow motion. The 20+ min figure is the sphere benchmark. The second collection illustrates transfer to unseen objects in simulation.
+On one RTX 5090, the goal success rate in simulation first reached 90% after 28.7 minutes for a sphere using one world model and after 3.09 hours on average for multi-object training using twin world models (three seeds). These are training-window measurements. They exclude initialization, evaluation and hardware setup. The yellow camera illustrates a separate simulated rollout. The nine hardware demonstrations do not establish a time to deployment.
 
 The camera close-up shows a hand sample point and its projection onto a supporting plane of the collision hull. The twin point clouds illustrate two world models using simulated poses. The duck and Daruma split screens compare separate physical and simulated trials.
 
-DICE system identification. The original upper D405 recording and the identified grey-box simulation show the same unseen, contact-free motion. Each row compares measured (cyan) and simulated (orange) MCP angles for one finger. The two plots share the same scale. When they merge, orange dots mark every ninth simulation sample at camera timestamps. The cursor and numbers update every frame. The excerpt spans 28.51 to 34.47 seconds of the test. The 0.424 degree RMSE is calculated from all 21 joint angles across the full 36.34-second trial, sampled at 50 Hz. The simulation time step is 2 ms. The object trials are separate.
+DICE system identification. The original upper D405 recording and the identified grey-box simulation show the same unseen, contact-free motion. Each row compares measured (cyan) and simulated (orange) MCP angles for one finger. The two plots share the same scale. When they merge, orange dots mark every ninth simulation sample at camera timestamps. The cursor and numbers update every frame. The excerpt spans 28.51 to 34.47 seconds of the test. The 0.424 degree RMSE is calculated from all 21 joint angles across the full 36.34-second trial, sampled at 50 Hz. The simulation time step is 2 ms. The system identification video shows a separate replay from the broadband test in the manuscript. The replay involves no object contact.
 
 Footage and scans provided by the FastWhirl team. The identification footage uses the native lighting and camera background, with only a fixed crop and resize. The object reorientation shots blend original frames with a limited Real-ESRGAN detail pass. Shot-specific exposure curves soften reflections on the hand. The last frame of the opening mosaic becomes the backdrop for the title.
+The website gallery retains both camera views. Its two target projections can differ in appearance.
+
 Credits
 Toy camera by zhonghui (CC Attribution, adapted for simulation and rendering) https://sketchfab.com/3d-models/none-dca9244fa57649cd9de728ad3a73ed02
 Rubber duck by Ryan King Art (CC Attribution, adapted for simulation and rendering) https://sketchfab.com/3d-models/none-c5739cd7a94547dcb091bdd527536977
