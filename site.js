@@ -12,16 +12,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') navigation(f
 function choose(selector, button, attr = 'aria-pressed') {
   all(selector).forEach(item => item.setAttribute(attr, String(item === button)));
 }
-const grasp = $('#grasp');
-all('[data-hand]').forEach(button => button.onclick = () => {
-  if (button.getAttribute('aria-pressed') === 'true') return;
-  choose('[data-hand]', button);
-  const name = button.getAttribute('aria-label');
-  grasp.classList.remove('enter');
-  grasp.onload = () => grasp.classList.add('enter');
-  grasp.alt = 'Simulated Revo3 grasp — ' + name;
-  grasp.src = 'media/' + button.dataset.hand + '.webp';
-});
 
 const dialog = $('#player'), viewer = $('#viewer');
 const trials = all('.trial'), concept = $('#concept');
@@ -97,13 +87,26 @@ all('[data-step]').forEach(button => button.onclick = () => {
   syncClips();
 });
 let current = -1;
-const replay = $('#replay');
-viewer.addEventListener('ended', () => { replay.hidden = current < 0; });
-viewer.addEventListener('play', () => { replay.hidden = true; });
-replay.onclick = () => {
-  viewer.currentTime = 0;
-  viewer.play().catch(() => {});
-};
+const repeat = $('#repeat');
+let repeatTimer;
+function setRepeat(enabled) {
+  clearTimeout(repeatTimer);
+  repeat.setAttribute('aria-pressed', String(enabled));
+  if (enabled && current >= 0 && dialog.open && viewer.ended) viewer.play().catch(() => {});
+}
+setRepeat(!reduce.matches);
+repeat.onclick = () => setRepeat(repeat.getAttribute('aria-pressed') !== 'true');
+reduce.addEventListener('change', () => setRepeat(!reduce.matches));
+function scheduleRepeat() {
+  clearTimeout(repeatTimer);
+  if (!dialog.open || document.hidden || !viewer.ended || current < 0 || repeat.getAttribute('aria-pressed') !== 'true') return;
+  repeatTimer = setTimeout(() => {
+    if (dialog.open && !document.hidden && viewer.ended) viewer.play().catch(() => {});
+  }, 1100);
+}
+viewer.addEventListener('ended', scheduleRepeat);
+document.addEventListener('visibilitychange', scheduleRepeat);
+viewer.addEventListener('play', () => clearTimeout(repeatTimer));
 function play(index) {
   current = index;
   const demo = index >= 0, identification = index === -2;
@@ -113,7 +116,7 @@ function play(index) {
   $('#position').textContent = demo ? (index + 1) + ' / ' + trials.length : '';
   viewer.pause();
   viewer.poster = identification ? match.poster : src.replace('.mp4', '.webp');
-  replay.hidden = true;
+  clearTimeout(repeatTimer);
   viewer.loop = false;
   viewer.muted = demo;
   viewer.src = src;
@@ -145,6 +148,7 @@ dialog.onclick = e => {
   if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
 };
 dialog.onclose = () => {
+  clearTimeout(repeatTimer);
   viewer.pause();
   viewer.removeAttribute('src');
   viewer.load();

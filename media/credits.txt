@@ -4,7 +4,7 @@ Full code for policy training and system identification
 https://github.com/JiajuYin/FastWhirl
 Clone with --recurse-submodules to include RevoSysID. Repository permissions apply.
 
-Selected excerpts from separate physical trials on nine objects, shown at recorded speed. Each target is shown from the same viewpoint as its corresponding camera. A green frame indicates the pose tracker reported a lock. The two views are aligned at target changes. The screen recordings and side camera were recorded on different clocks. The demonstrations illustrate individual turns and do not estimate a success rate.
+Selected excerpts from separate physical trials on nine objects, shown at recorded speed. Each target is shown from the same viewpoint as its corresponding camera. A green frame indicates that the object reached the target according to the pose tracker. The two views are aligned at target changes. The screen recordings and side camera were recorded on different clocks. The demonstrations illustrate individual turns and do not estimate a success rate.
 
 FastWhirl reached a 90% training score in simulation in 28.7 minutes on a 65 mm sphere and in 3.09 hours on average for multi-object training. Both timings use one RTX 5090 and exclude hardware setup. The yellow camera shows a separate simulated rollout played in slow motion. The 20+ min figure is the sphere benchmark. The second collection illustrates transfer to unseen objects in simulation.
 
