@@ -1,0 +1,30 @@
+FastWhirl | Ultra-fast training for in-hand reorientation
+
+Full code for policy training and system identification
+https://github.com/JiajuYin/FastWhirl
+Clone with --recurse-submodules to include RevoSysID. Repository permissions apply.
+
+One robotic hand reorients nine objects in separate physical trials. The mosaics combine these recordings at their original speed. Each Target Pose inset comes from the corresponding aligned recording.
+
+FastWhirl reached a 90% training score in simulation in 28.7 minutes on a 65 mm sphere and in 3.09 hours on average for multi-object training. Both timings use one RTX 5090 and exclude hardware setup. The yellow camera shows a separate simulated rollout played in slow motion. The 20+ min figure is the sphere benchmark. The second collection illustrates transfer to unseen objects in simulation.
+
+The camera close-up shows a hand sample point and its projection onto a supporting plane of the collision hull. The twin point clouds illustrate two world models using simulated poses. The duck and Daruma split screens compare separate physical and simulated trials.
+
+DICE system identification. The original upper D405 recording and the identified grey-box simulation show the same unseen, contact-free motion. The five pairs of solid lines compare measured (cyan) and simulated (orange) MCP angles in degrees at the camera timestamps. The excerpt spans 28.51 to 34.47 seconds of the test. The 0.424 degree RMSE is calculated from all 21 joint angles across the full 36.34-second trial, sampled at 50 Hz. The simulation time step is 2 ms. The object trials are separate.
+
+Footage and scans provided by the FastWhirl team. The identification footage uses the native lighting and camera background, with only a fixed crop and resize. The object reorientation shots blend original frames with a limited Real-ESRGAN detail pass. Shot-specific exposure curves soften reflections on the hand. The background continues at recorded speed as it shifts out of focus behind the opening title.
+Credits
+Toy camera by zhonghui (CC Attribution, adapted for simulation and rendering) https://sketchfab.com/3d-models/none-dca9244fa57649cd9de728ad3a73ed02
+Rubber duck by Ryan King Art (CC Attribution, adapted for simulation and rendering) https://sketchfab.com/3d-models/none-c5739cd7a94547dcb091bdd527536977
+Piggy bank by mistour (CC Attribution, adapted for simulation and rendering) https://sketchfab.com/3d-models/none-d4387ba82d8f4dda85826ee5815640b9
+Hedgehog plush by SunnyBuns (CC Attribution, adapted for simulation and rendering) https://sketchfab.com/3d-models/none-91716a0e862d42a492cea83d2603bb1d
+Tiny milk carton by astre1l (CC Attribution, adapted for simulation and rendering) https://sketchfab.com/3d-models/none-8074a674e27344618f1ebf3731036af0
+Revo3 Bionic Silver by BrainCoTech / RevoSim https://github.com/BrainCoTech/RevoSim/tree/c862db29a964422721e231533a80078181d381a5/src/revosim/assets/hands.
+Original music and sound design • Daybreak. Typefaces • Inter, Nimbus Sans Narrow and Nimbus Roman.
+Rounded die by Glowbox 3D (CC Attribution, rescaled and recolored) https://sketchfab.com/3d-models/none-03c7f64e5fdd4786862b4828b9dbe9e8
+Turtle from Google Scanned Objects, Vtech_Roll_Learn_Turtle, copyright 2020 Google LLC (CC BY 4.0, geometry adapted and recolored for printing), https://app.gazebosim.org/GoogleResearch/fuel/models/Vtech_Roll_Learn_Turtle and https://creativecommons.org/licenses/by/4.0/
+Benchmark meshes from the YCB object set and TWIRL, including EGAD D3, adapted for illustration. The nine Revo3 models are supplied by the FastWhirl team.
+
+Real-ESRGAN by Xintao Wang et al. | https://github.com/xinntao/Real-ESRGAN
+
+The CC BY 4.0 license for adapted assets is available at https://creativecommons.org/licenses/by/4.0/. The website uses Inter by the Inter Project Authors under the SIL Open Font License. The included file Inter-OFL.txt contains the license.
