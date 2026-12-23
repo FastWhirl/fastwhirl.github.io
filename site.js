@@ -29,14 +29,34 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const visible = new Set();
 const motion = { grid: !reduce.matches, method: !reduce.matches, test: !reduce.matches };
 const match = $('#match');
-const clips = [...all('.trial video'), concept, match];
+const galleryClips = all('.trial video');
+const clips = [...galleryClips, concept, match];
+const replayTimers = new Map();
+// Let the last decoded frame remain visible before a preview starts over.
+// The clips themselves contain only the original, moving camera frames.
+function waitForReplay(clip) {
+  if (replayTimers.has(clip)) return;
+  replayTimers.set(clip, setTimeout(() => {
+    replayTimers.delete(clip);
+    if (motion.grid && !document.hidden && !dialog.open && visible.has(clip) && clip.ended) {
+      clip.currentTime = 0;
+      clip.play().catch(() => {});
+    }
+  }, 1450));
+}
+galleryClips.forEach(clip => clip.addEventListener('ended', syncClips));
 function syncClips() {
   for (const clip of clips) {
     const key = clip === concept ? 'method' : clip === match ? 'test' : 'grid';
     if (motion[key] && !document.hidden && !dialog.open && visible.has(clip)) {
       clip.muted = true;
-      if (clip.paused) clip.play().catch(() => {});
-    } else clip.pause();
+      if (key === 'grid' && clip.ended) waitForReplay(clip);
+      else if (clip.paused) clip.play().catch(() => {});
+    } else {
+      clearTimeout(replayTimers.get(clip));
+      replayTimers.delete(clip);
+      clip.pause();
+    }
   }
   for (const key of Object.keys(motion)) {
     const toggle = $('#toggle-' + key), play = motion[key];
@@ -77,6 +97,13 @@ all('[data-step]').forEach(button => button.onclick = () => {
   syncClips();
 });
 let current = -1;
+const replay = $('#replay');
+viewer.addEventListener('ended', () => { replay.hidden = current < 0; });
+viewer.addEventListener('play', () => { replay.hidden = true; });
+replay.onclick = () => {
+  viewer.currentTime = 0;
+  viewer.play().catch(() => {});
+};
 function play(index) {
   current = index;
   const demo = index >= 0, identification = index === -2;
@@ -86,7 +113,9 @@ function play(index) {
   $('#position').textContent = demo ? (index + 1) + ' / ' + trials.length : '';
   viewer.pause();
   viewer.poster = identification ? match.poster : src.replace('.mp4', '.webp');
-  viewer.loop = viewer.muted = demo;
+  replay.hidden = true;
+  viewer.loop = false;
+  viewer.muted = demo;
   viewer.src = src;
   if (!dialog.open) dialog.showModal();
   syncClips();

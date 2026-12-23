@@ -4,7 +4,7 @@ Full code for policy training and system identification
 https://github.com/JiajuYin/FastWhirl
 Clone with --recurse-submodules to include RevoSysID. Repository permissions apply.
 
-One robotic hand reorients nine objects in separate physical trials. The mosaics combine these recordings at their original speed. Each Target Pose inset comes from the corresponding aligned recording.
+Selected excerpts from separate physical trials on nine objects, shown at recorded speed. Each target is shown from the same viewpoint as its corresponding camera. A green frame indicates the pose tracker reported a lock. The two views are aligned at target changes. The screen recordings and side camera were recorded on different clocks. The demonstrations illustrate individual turns and do not estimate a success rate.
 
 FastWhirl reached a 90% training score in simulation in 28.7 minutes on a 65 mm sphere and in 3.09 hours on average for multi-object training. Both timings use one RTX 5090 and exclude hardware setup. The yellow camera shows a separate simulated rollout played in slow motion. The 20+ min figure is the sphere benchmark. The second collection illustrates transfer to unseen objects in simulation.
 
@@ -12,7 +12,7 @@ The camera close-up shows a hand sample point and its projection onto a supporti
 
 DICE system identification. The original upper D405 recording and the identified grey-box simulation show the same unseen, contact-free motion. The five pairs of solid lines compare measured (cyan) and simulated (orange) MCP angles in degrees at the camera timestamps. The excerpt spans 28.51 to 34.47 seconds of the test. The 0.424 degree RMSE is calculated from all 21 joint angles across the full 36.34-second trial, sampled at 50 Hz. The simulation time step is 2 ms. The object trials are separate.
 
-Footage and scans provided by the FastWhirl team. The identification footage uses the native lighting and camera background, with only a fixed crop and resize. The object reorientation shots blend original frames with a limited Real-ESRGAN detail pass. Shot-specific exposure curves soften reflections on the hand. The background continues at recorded speed as it shifts out of focus behind the opening title.
+Footage and scans provided by the FastWhirl team. The identification footage uses the native lighting and camera background, with only a fixed crop and resize. The object reorientation shots blend original frames with a limited Real-ESRGAN detail pass. Shot-specific exposure curves soften reflections on the hand. The last frame of the opening mosaic becomes the backdrop for the title.
 Credits
 Toy camera by zhonghui (CC Attribution, adapted for simulation and rendering) https://sketchfab.com/3d-models/none-dca9244fa57649cd9de728ad3a73ed02
 Rubber duck by Ryan King Art (CC Attribution, adapted for simulation and rendering) https://sketchfab.com/3d-models/none-c5739cd7a94547dcb091bdd527536977

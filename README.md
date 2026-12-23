@@ -16,7 +16,7 @@ git clone --recurse-submodules https://github.com/JiajuYin/FastWhirl.git
 
 - On one RTX 5090, a policy reached a 90% training score in simulation in 28.7 minutes on a sphere. Multi-object training took 3.09 hours on average across three runs. Hardware setup and evaluation are excluded.
 - The identification test compares an unseen sequence of motor commands on the real and simulated hands without object contact. The 0.424° angle RMSE covers 21 joints and 36.34 seconds. The plot shows five MCP joints. The anonymous manuscript reports an earlier identification experiment.
-- Each real-world demo is a separate trial. The upper-right inset shows the target pose for the current frame.
+- The nine hardware clips show 18 selected reorientation steps. Each inset uses the target projection for its own camera. Green indicates a pose lock reported by the original tracker. The camera streams were aligned at target changes. Gallery previews pause on the last frame before replaying. Open a clip to inspect the side and overhead views at recorded speed. These examples do not estimate a success rate.
 
 ## Website
 

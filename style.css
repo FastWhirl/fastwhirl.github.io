@@ -319,3 +319,7 @@ dialog::backdrop{background:#020a17cf;backdrop-filter:blur(6px)}
   .speed small{max-width:8em;text-wrap:balance}
   .speed h2{font-size:clamp(11px,3vw,13px)}
 }
+
+.hardware .locked, #replay{color:#5ce5bb}
+#replay{gap:5px}#replay svg{width:15px}
+@media(max-width:520px){#paging:has(#replay:not([hidden])) #position{display:none}.player-foot{gap:5px}}

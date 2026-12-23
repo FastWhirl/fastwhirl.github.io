@@ -16,9 +16,9 @@
   <meta name="description" content="FastWhirl trains a five-fingered hand to reorient objects on one RTX 5090. Explore the training curves, nine real-world trials and 21-joint system identification test.">
   <title>FastWhirl — Accelerating and Stabilizing Policy Learning for In-Hand Manipulation</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=23">
   <script src="curves.js" defer></script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=23" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -56,7 +56,7 @@
           <span><sup>2</sup>BrainCo</span><span class="corresponding"><sup>*</sup>Corresponding author</span>
         </div>
         <div class="actions">
-          <a class="btn blue" data-film href="media/film.mp4"><svg><use href="#play"/></svg>Watch video <span>1:12</span></a>
+          <a class="btn blue" data-film href="media/film.mp4?v=23"><svg><use href="#play"/></svg>Watch video <span>1:12</span></a>
           <a class="btn white" href="FastWhirl.pdf" target="_blank" rel="noopener" title="Open the anonymous eight-page manuscript"><svg><use href="#pdf"/></svg>Paper<svg class="out"><use href="#arrow"/></svg></a>
         </div>
         <a class="repo" href="https://github.com/JiajuYin/FastWhirl" target="_blank" rel="noopener noreferrer">
@@ -109,46 +109,46 @@
         <div><span class="eyebrow">Real-world demos</span><h2>In-hand reorientation</h2></div>
         <button class="round" id="toggle-grid" aria-label="Pause all demonstrations"><svg><use href="#pause"/></svg></button>
       </div>
-      <p class="lead">The Revo3 hand turns each object to match a sequence of target orientations. The upper-right inset shows the target pose. Select a trial to see both camera views.</p>
+      <p class="lead">Watch the Revo3 hand turn each object toward the pose in the inset. The frame turns <strong class="locked">green</strong> when the tracker reports a pose lock. Select an object to compare both camera views.</p>
       <div class="gallery" aria-label="Physical trials">
-        <a class="trial" data-name="Duck" href="media/demos/duck.mp4" aria-label="View duck trial">
-          <video width="768" height="556" playsinline loop muted preload="none" aria-hidden="true" src="media/grid/duck.mp4" poster="media/grid/duck.webp"></video>
+        <a class="trial" data-name="Duck" href="media/demos/duck.mp4?v=23" aria-label="View duck trial">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/duck.mp4?v=23" poster="media/grid/duck.webp?v=23"></video>
           <span>Duck<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Daruma" href="media/demos/daruma.mp4" aria-label="View daruma trial">
-          <video width="768" height="556" playsinline loop muted preload="none" aria-hidden="true" src="media/grid/daruma.mp4" poster="media/grid/daruma.webp"></video>
+        <a class="trial" data-name="Daruma" href="media/demos/daruma.mp4?v=23" aria-label="View daruma trial">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/daruma.mp4?v=23" poster="media/grid/daruma.webp?v=23"></video>
           <span>Daruma<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Dodecahedron" href="media/demos/dodecahedron.mp4" aria-label="View dodecahedron trial">
-          <video width="768" height="556" playsinline loop muted preload="none" aria-hidden="true" src="media/grid/dodecahedron.mp4" poster="media/grid/dodecahedron.webp"></video>
+        <a class="trial" data-name="Dodecahedron" href="media/demos/dodecahedron.mp4?v=23" aria-label="View dodecahedron trial">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/dodecahedron.mp4?v=23" poster="media/grid/dodecahedron.webp?v=23"></video>
           <span>Dodecahedron<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Camera" href="media/demos/camera.mp4" aria-label="View camera trial">
-          <video width="768" height="556" playsinline loop muted preload="none" aria-hidden="true" src="media/grid/camera.mp4" poster="media/grid/camera.webp"></video>
+        <a class="trial" data-name="Camera" href="media/demos/camera.mp4?v=23" aria-label="View camera trial">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/camera.mp4?v=23" poster="media/grid/camera.webp?v=23"></video>
           <span>Camera<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Globe" href="media/demos/globe.mp4" aria-label="View globe trial">
-          <video width="768" height="556" playsinline loop muted preload="none" aria-hidden="true" src="media/grid/globe.mp4" poster="media/grid/globe.webp"></video>
+        <a class="trial" data-name="Globe" href="media/demos/globe.mp4?v=23" aria-label="View globe trial">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/globe.mp4?v=23" poster="media/grid/globe.webp?v=23"></video>
           <span>Globe<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Bunny" href="media/demos/bunny.mp4" aria-label="View bunny trial">
-          <video width="768" height="556" playsinline loop muted preload="none" aria-hidden="true" src="media/grid/bunny.mp4" poster="media/grid/bunny.webp"></video>
+        <a class="trial" data-name="Bunny" href="media/demos/bunny.mp4?v=23" aria-label="View bunny trial">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/bunny.mp4?v=23" poster="media/grid/bunny.webp?v=23"></video>
           <span>Bunny<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Walnut" href="media/demos/walnut.mp4" aria-label="View walnut trial">
-          <video width="768" height="556" playsinline loop muted preload="none" aria-hidden="true" src="media/grid/walnut.mp4" poster="media/grid/walnut.webp"></video>
+        <a class="trial" data-name="Walnut" href="media/demos/walnut.mp4?v=23" aria-label="View walnut trial">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/walnut.mp4?v=23" poster="media/grid/walnut.webp?v=23"></video>
           <span>Walnut<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Die" href="media/demos/die.mp4" aria-label="View die trial">
-          <video width="768" height="556" playsinline loop muted preload="none" aria-hidden="true" src="media/grid/die.mp4" poster="media/grid/die.webp"></video>
+        <a class="trial" data-name="Die" href="media/demos/die.mp4?v=23" aria-label="View die trial">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/die.mp4?v=23" poster="media/grid/die.webp?v=23"></video>
           <span>Die<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Turtle" href="media/demos/turtle.mp4" aria-label="View turtle trial">
-          <video width="768" height="556" playsinline loop muted preload="none" aria-hidden="true" src="media/grid/turtle.mp4" poster="media/grid/turtle.webp"></video>
+        <a class="trial" data-name="Turtle" href="media/demos/turtle.mp4?v=23" aria-label="View turtle trial">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/turtle.mp4?v=23" poster="media/grid/turtle.webp?v=23"></video>
           <span>Turtle<svg class="out"><use href="#arrow"/></svg></span>
         </a>
       </div>
-      <div class="gallery-foot"><span>Separate trials · Recorded speed · Enhanced footage</span><a data-film href="media/film.mp4"><svg><use href="#play"/></svg>Watch the full film</a></div>
+      <div class="gallery-foot"><span>Selected trials · Recorded speed · Enhanced footage</span><a data-film href="media/film.mp4?v=23"><svg><use href="#play"/></svg>Watch the full film</a></div>
     </div>
   </section>
   <section class="wrap section" id="method">
@@ -249,7 +249,7 @@
   <div class="player-head"><strong id="clip-name">FastWhirl</strong>
   <button class="round" id="exit" aria-label="Close player" autofocus><svg><use href="#close"/></svg></button></div>
   <video id="viewer" controls playsinline preload="none"></video>
-  <div class="player-foot" id="paging"><button id="prev"><svg><use href="#left"/></svg>Previous</button><span id="position"></span><button id="next">Next<svg><use href="#right"/></svg></button></div>
+  <div class="player-foot" id="paging"><button id="prev"><svg><use href="#left"/></svg>Previous</button><span id="position"></span><button id="replay" hidden><svg><use href="#play"/></svg>Replay</button><button id="next">Next<svg><use href="#right"/></svg></button></div>
 </dialog>
 </body>
 </html>
