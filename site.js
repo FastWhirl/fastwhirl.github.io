@@ -80,8 +80,9 @@ all('[data-step]').forEach(button => button.onclick = () => {
   all('.method-list p').forEach(node => node.hidden = node.id !== key + '-text');
   concept.parentElement.classList.toggle('contact', key === 'contact');
   concept.pause();
-  concept.poster = 'media/method/' + key + '.webp';
-  concept.src = 'media/method/' + key + '.mp4';
+  const revision = key === 'dice' ? '?v=25' : '';
+  concept.poster = 'media/method/' + key + '.webp' + revision;
+  concept.src = 'media/method/' + key + '.mp4' + revision;
   concept.setAttribute('aria-label', captions[key]);
   $('#concept-caption').textContent = captions[key];
   syncClips();
