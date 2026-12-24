@@ -28,7 +28,8 @@ p{color:var(--text)}
 .mast nav{margin-left:auto;gap:37px}
 .mast nav a,.code{font-size:14px;font-weight:570;letter-spacing:-.015em}
 .mast nav a:hover,.code:hover,footer a:hover{color:var(--blue)}
-.code{gap:8px;padding-left:31px;border-left:1px solid #cfd9e8}
+.code{gap:8px;border:1px solid #c6d3e6;border-radius:24px;padding:9px 15px}
+.code:hover{border-color:#86aafa}
 .code .out{width:13px;height:13px}
 #menu{display:none}
 .intro{overflow:hidden;position:relative;background:radial-gradient(ellipse 42% 80% at 78% 30%,#d6e9ffb8,transparent 97%),radial-gradient(ellipse 49% 54% at 97% 101%,#fff0df 3%,transparent 91%),linear-gradient(122deg,#fbfdff 3%,#f4f8ff 51%,#f6faff 95%);border-block:1px solid #edf2fa}
@@ -50,6 +51,7 @@ sup{vertical-align:super;font-size:.66em;line-height:0;margin-left:2px;color:var
 .author-notes{margin-top:4px;font-size:clamp(12.5px,1vw,14px)}
 .author-notes sup{font-size:.95em}
 .actions{gap:12px;margin-top:25px;white-space:nowrap}
+.actions .btn{justify-content:center}
 .actions .white span{color:var(--text);font-size:13px;font-weight:510}
 .btn{gap:10px;border-radius:50px;min-height:51px;padding:0 23px;font-size:15px;font-weight:630}
 .btn:hover{transform:translateY(-2px)}
@@ -171,7 +173,6 @@ dialog::backdrop{background:#020a17cf;backdrop-filter:blur(6px)}
 @media(max-width:1000px){
   :root{--g:4.7vw}
   .mast{height:72px;gap:22px}.mast nav{gap:21px}
-  .code{padding-left:21px}
   .hero{grid-template-columns:52% 48%;padding:44px 0;min-height:0}
   .hero-art{margin:0 -4% 0 0}
   .affiliations span:first-child{text-wrap:balance}
@@ -190,7 +191,7 @@ dialog::backdrop{background:#020a17cf;backdrop-filter:blur(6px)}
   :root{--g:6vw}
   .mast{height:66px;gap:20px}
   .brand{font-size:22px;gap:7px}.brand img{width:29px;height:29px}
-  .code{margin-left:auto;border:0;padding:0;font-size:14px}
+  .code{margin-left:auto;padding:7px 12px;font-size:14px}
   #menu{display:grid;place-content:center;width:32px;height:40px}
   #menu svg{width:26px;height:26px}
   .mast nav{flex-direction:column;align-items:stretch;gap:0;display:none;background:white;position:absolute;top:100%;left:0;right:0;padding:4px var(--g) 13px;box-shadow:0 18px 25px #06163010}
@@ -248,18 +249,11 @@ dialog::backdrop{background:#020a17cf;backdrop-filter:blur(6px)}
 @media(max-width:760px){.trial video{object-fit:contain}}
 
 /* Project links and training hardware */
-.compute,.repo,.id-head,.id-figure figcaption,.library{display:flex;align-items:center}
+.compute,.id-head,.id-figure figcaption,.library{display:flex;align-items:center}
 .compute{gap:.25em;font-size:clamp(18px,1.55vw,23px);font-weight:540;letter-spacing:-.04em;color:var(--text);width:fit-content;line-height:1.18;margin-bottom:13px}
 .compute::before{content:"";background:var(--orange);width:24px;height:4px;border-radius:4px;margin-right:.36em}
 .compute strong{font-weight:770;color:var(--blue)}
 .compute:hover strong{text-decoration:underline;text-underline-offset:4px}
-.repo{width:fit-content;gap:13px;margin-top:20px;font-size:clamp(14px,1.15vw,17px);letter-spacing:-.028em;line-height:1.35}
-.repo>b,.repo b{font-weight:650}
-.repo>svg:first-child{width:29px;height:29px}
-.repo .out{color:var(--blue);margin-left:-5px;align-self:flex-start;margin-top:3px}
-.repo small{display:flex;align-items:center;font-size:13px;font-weight:490;color:var(--text);letter-spacing:-.01em;gap:9px;margin-top:3px}
-.repo small span{border-left:1px solid #b8c6dc;padding-left:9px;font-size:12px}
-.repo:hover,.repo:hover small{color:var(--blue)}
 .sys-metric strong span{font-size:.92em;vertical-align:top}
 .trial:hover video{transform:none}
 .trial:hover span{color:#a6dbff}
@@ -281,12 +275,9 @@ dialog::backdrop{background:#020a17cf;backdrop-filter:blur(6px)}
 .real-key{color:#38d9ff}.sim-key{color:#ff983a}
 .library{font-weight:620;color:white;margin-left:auto;gap:8px}.library:hover{color:#92bdff}
 @media(max-width:1000px) and (min-width:761px){
-  .mast{gap:16px}.mast nav{gap:15px}.code{padding-left:16px}
+  .mast{gap:16px}.mast nav{gap:15px}.code{padding-inline:12px}
   .mast nav a,.code{font-size:13px}
-  .actions .btn{padding-inline:16px;gap:8px;font-size:14px}
-  .repo{gap:8px;font-size:13px}.repo small{font-size:12px}.repo .out{display:none}
-  .repo>svg:first-child{height:24px;width:24px}
-  .repo small span{font-size:11px}
+  .actions .btn{font-size:14px}
   .id-figure figcaption{font-size:14px}
 }
 @media(max-width:760px){
@@ -294,11 +285,6 @@ dialog::backdrop{background:#020a17cf;backdrop-filter:blur(6px)}
   .hero{padding-top:28px;gap:21px}
   .compute{font-size:18px;margin:0 auto 11px}
   .hero .actions{margin-top:19px}
-  .repo{justify-content:center;margin:22px auto 0;gap:8px;font-size:clamp(12.2px,3.55vw,15px)}
-  .repo small{justify-content:center;font-size:12px;gap:7px}
-  .repo small span{font-size:11px;padding-left:7px}
-  .repo>svg:first-child{width:20px;height:20px}
-  .repo .out{display:none}
   .id-head{flex-direction:column;align-items:flex-start;gap:20px}
   #id-title{font-size:clamp(30px,6.5vw,39px);margin-top:10px}
   .id-screen{border-radius:9px}
@@ -306,14 +292,23 @@ dialog::backdrop{background:#020a17cf;backdrop-filter:blur(6px)}
   .id-figure .round{width:35px;height:35px}
   .library{margin-left:0;grid-column:2}
 }
-@media(max-width:365px){
-  .repo>svg:first-child{display:none}
-  .repo small{font-size:11px}
-}
 .speed{padding:33px 0 35px}
 .speed h2{margin:0 0 7px;font-size:clamp(16px,1.37vw,20px);color:var(--blue);font-weight:660;letter-spacing:-.032em}
 .speed small{font-size:clamp(13px,1.04vw,15px);letter-spacing:-.017em}
 .sys-metric h2::before{content:"";background:var(--orange);border-radius:50%;display:inline-block;width:.42em;height:.42em;margin-right:.45em;vertical-align:.15em}
+@media(min-width:761px) and (max-width:1260px){
+  .actions{gap:9px}
+  .actions .btn{padding-inline:15px;gap:8px}
+}
+@media(min-width:761px) and (max-width:1105px){
+  .actions .btn .out,.actions .btn.white span{display:none}
+}
+@media(max-width:560px),(min-width:761px) and (max-width:910px){
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:365px}
+  .actions .blue{grid-column:1 / -1}
+  .actions .btn{padding-inline:8px}
+}
+@media(max-width:560px){.actions{margin-inline:auto}}
 @media(min-width:761px) and (max-width:1070px){.speed small .to{display:none}}
 @media(max-width:860px){.speed small span{display:none}}
 @media(max-width:760px){

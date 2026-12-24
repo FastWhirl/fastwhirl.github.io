@@ -27,9 +27,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=28">
   <script src="curves.js" defer></script>
-  <script src="site.js?v=27" defer></script>
+  <script src="site.js?v=28" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -77,15 +77,10 @@
           <span><sup>†</sup>Corresponding author</span>
         </div>
         <div class="actions">
-          <a class="btn blue" data-film href="media/film.mp4?v=27"><svg><use href="#play"/></svg>Watch video <span>1:12</span></a>
+          <a class="btn blue" data-film href="media/film.mp4?v=28"><svg><use href="#play"/></svg>Watch video <span>1:12</span></a>
           <a class="btn white" href="FastWhirl.pdf?v=86d51b1" target="_blank" rel="noopener" title="Open the nine-page preprint (PDF)"><svg><use href="#pdf"/></svg>Paper <span>PDF</span><svg class="out"><use href="#arrow"/></svg></a>
+          <a class="btn white repo" href="https://github.com/JiajuYin/FastWhirl" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository, access required" title="Repository access required"><svg><use href="#github"/></svg>GitHub<svg class="out"><use href="#arrow"/></svg></a>
         </div>
-        <a class="repo" href="https://github.com/JiajuYin/FastWhirl" target="_blank" rel="noopener noreferrer">
-          <svg><use href="#github"/></svg>
-          <span><b>Full code for training and system identification</b>
-          <small>github.com/JiajuYin/FastWhirl <span>Access required</span></small></span>
-          <svg class="out"><use href="#arrow"/></svg>
-        </a>
       </div>
       <figure class="hero-art">
         <a class="contact-link" href="#method" data-method="contact">
@@ -155,7 +150,7 @@
           <span>Turtle<svg class="out"><use href="#arrow"/></svg></span>
         </a>
       </div>
-      <div class="gallery-foot"><span>Selected successful turns · Recorded speed · Enhanced footage</span><a data-film href="media/film.mp4?v=27"><svg><use href="#play"/></svg>Watch the full film</a></div>
+      <div class="gallery-foot"><span>Selected successful turns · Recorded speed · Enhanced footage</span><a data-film href="media/film.mp4?v=28"><svg><use href="#play"/></svg>Watch the full film</a></div>
     </div>
   </section>
   <section class="wrap section" id="method">
@@ -184,16 +179,16 @@
           <span class="eyebrow">DICE · System identification</span>
           <h2 id="id-title">Matching the real hand</h2>
         </div>
-        <a class="btn white" data-identification href="media/identification.mp4?v=25"><svg><use href="#play"/></svg>Watch the full test <span>36 s</span></a>
+        <a class="btn white" data-identification href="media/identification.mp4?v=28"><svg><use href="#play"/></svg>Watch the full test <span>36 s</span></a>
       </div>
       <p class="lead">We sent the same commands to the real and simulated hands with no object in the palm. Over 36.34 seconds, the root mean square error across 21 joint angles was <strong>0.424°</strong>. This replay is separate from the <a class="trial-result" href="FastWhirl.pdf?v=86d51b1#page=7" target="_blank" rel="noopener">tests in Table V <svg class="out"><use href="#arrow"/></svg></a>.</p>
       <figure class="id-figure">
-        <a data-identification href="media/identification.mp4?v=25" class="id-screen" aria-label="Play the complete 36-second comparison of the real and simulated hands">
-          <video id="match" width="1536" height="864" muted loop playsinline preload="none" src="media/method/dice.mp4?v=25" poster="media/method/dice.webp?v=25" aria-hidden="true"></video>
+        <a data-identification href="media/identification.mp4?v=28" class="id-screen" aria-label="Play the complete 36-second comparison of the real and simulated hands">
+          <video id="match" width="1536" height="864" muted loop playsinline preload="none" src="media/method/dice.mp4?v=28" poster="media/method/dice.webp?v=28" aria-hidden="true"></video>
         </a>
         <figcaption>
           <button class="round" id="toggle-test" aria-label="Pause comparison"><svg><use href="#pause"/></svg></button>
-          <span>Each row shows one finger’s MCP angle. When the plots merge, the <b class="real-key">cyan line</b> shows the measured angle and <b class="sim-key">orange dots</b> show simulation samples.</span>
+          <span>Each row compares one finger’s MCP angle on the <b class="real-key">real hand</b> (solid) and in <b class="sim-key">simulation</b> (dashed). The right column shows the difference in degrees.</span>
           <a class="library" href="https://github.com/BrainCoTech/RevoSysID" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg>RevoSysID<svg class="out"><use href="#arrow"/></svg></a>
         </figcaption>
       </figure>
@@ -249,7 +244,7 @@
 </main>
 <footer class="wrap">
   <a class="brand" href="#top"><img src="mark.svg" width="29" height="29" alt="">FastWhirl</a>
-  <a href="media/credits.txt?v=27" target="_blank" rel="noopener">Media credits</a>
+  <a href="media/credits.txt?v=28" target="_blank" rel="noopener">Media credits</a>
   <a href="media/Inter-OFL.txt" target="_blank" rel="noopener">Font license</a>
   <a href="#top" class="top">Back to top <svg><use href="#down"/></svg></a>
 </footer>

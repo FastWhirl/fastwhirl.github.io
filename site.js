@@ -71,7 +71,7 @@ syncClips();
 const captions = {
   twins: 'Two simulated grasps illustrate the branches of the shared policy.',
   contact: 'A fingertip approaches the surface of the camera’s collision model.',
-  dice: 'Real hand and simulation. Each pair of curves shows one finger’s MCP angle over the same six seconds.'
+  dice: 'Each row shows the measured and simulated angles of one finger and the difference between them.'
 };
 all('[data-step]').forEach(button => button.onclick = () => {
   const key = button.dataset.step;
@@ -80,7 +80,7 @@ all('[data-step]').forEach(button => button.onclick = () => {
   all('.method-list p').forEach(node => node.hidden = node.id !== key + '-text');
   concept.parentElement.classList.toggle('contact', key === 'contact');
   concept.pause();
-  const revision = key === 'dice' ? '?v=25' : '';
+  const revision = key === 'dice' ? '?v=28' : '';
   concept.poster = 'media/method/' + key + '.webp' + revision;
   concept.src = 'media/method/' + key + '.mp4' + revision;
   concept.setAttribute('aria-label', captions[key]);

@@ -6,7 +6,7 @@ Jiaju Yin<sup>1,2,∗</sup> · Ke Zhang<sup>1,2,∗</sup> · Jie Tan<sup>2</sup>
 
 <sup>∗</sup> Equal contribution · <sup>†</sup> Corresponding author
 
-[Project page](https://fastwhirl.github.io/) · [Nine-page preprint](FastWhirl.pdf) · [Training and system identification code](https://github.com/JiajuYin/FastWhirl)
+[Project page](https://fastwhirl.github.io/) · [Nine-page preprint](FastWhirl.pdf) · [GitHub](https://github.com/JiajuYin/FastWhirl)
 
 FastWhirl learns to reorient objects in a five-fingered hand. The project page includes physical demonstrations with nine objects, training curves and a synchronized comparison of real and simulated finger motion.
 
@@ -21,7 +21,7 @@ git clone --recurse-submodules https://github.com/JiajuYin/FastWhirl.git
 ## Results
 
 - On one RTX 5090, FastWhirl first reached 90% goal success on a simulated sphere after 28.7 minutes of training. Multi-object training reached the same threshold after 3.09 hours on average across three runs. Hardware setup and evaluation are excluded.
-- The identification test compares an unseen sequence of motor commands on the real and simulated hands without object contact. The 0.424° angle RMSE covers 21 joints and 36.34 seconds. The plot shows five MCP joints. The replay is separate from the tests in Table V.
+- The identification test compares an unseen sequence of motor commands on the real and simulated hands without object contact. The 0.424° angle RMSE covers 21 joints and 36.34 seconds. The plots show one MCP joint per finger. Each row includes a separate trace of the measured angle minus the simulated angle. The replay is separate from the tests in Table V.
 - [Table III](FastWhirl.pdf#page=6) reports trial success on 15 unseen objects in simulation. The transfer evaluation uses separately selected checkpoints after additional training.
 - [Table VI](FastWhirl.pdf#page=8) reports 170 successful trials out of 180 on the real hand. Each trial requires at least three consecutive goals and no drop in 20 seconds.
 - The gallery shows 105 selected turns across nine objects. The excerpts run at recorded speed and omit unsuccessful or ambiguous attempts. Adjacent turns from the same take stay together. The two camera streams are aligned at target changes. Each inset shows the target from its own viewpoint and turns green when the tracker reports that the object reached the target. These examples do not estimate a success rate.
