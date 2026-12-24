@@ -6,7 +6,7 @@ Jiaju Yin<sup>1,2,∗</sup> · Ke Zhang<sup>1,2,∗</sup> · Jie Tan<sup>2</sup>
 
 <sup>∗</sup> Equal contribution · <sup>†</sup> Corresponding author
 
-[Project page](https://fastwhirl.github.io/) · [Nine-page preprint](FastWhirl.pdf) · [GitHub](https://github.com/JiajuYin/FastWhirl)
+[Project page](https://fastwhirl.github.io/) · [arXiv PDF](https://arxiv.org/pdf/2612.39492) · [GitHub](https://github.com/JiajuYin/FastWhirl)
 
 FastWhirl learns to reorient objects in a five-fingered hand. The project page includes physical demonstrations with nine objects, training curves and a synchronized comparison of real and simulated finger motion.
 
@@ -23,9 +23,9 @@ The [quick start](https://fastwhirl.github.io/#quickstart) runs the single-spher
 ## Results
 
 - On one RTX 5090, FastWhirl first reached 90% goal success on a simulated sphere after 28.7 minutes of training. Multi-object training reached the same threshold after 3.09 hours on average across three runs. Hardware setup and evaluation are excluded.
-- The identification test compares an unseen sequence of motor commands on the real and simulated hands without object contact. The 0.424° angle RMSE covers 21 joints and 36.34 seconds. The six-second preview compares measured and simulated thumb MCP angles. At 4.50 s (33.00 s in the full replay), the 7× inset shows 27.39° and 28.28°. The 0.89° difference is a single sample. The full replay cycles through the fingers. The replay is separate from the tests in Table V.
-- [Table III](FastWhirl.pdf#page=6) reports trial success on 15 unseen objects in simulation. The transfer evaluation uses separately selected checkpoints after additional training.
-- [Table VI](FastWhirl.pdf#page=8) reports 170 successful trials out of 180 on the real hand. Each trial requires at least three consecutive goals and no drop in 20 seconds.
+- The identification test compares an unseen sequence of motor commands on the real and simulated hands without object contact. The 0.424° angle RMSE covers 21 joints and 36.34 seconds. The six-second preview compares measured and simulated thumb MCP angles. At 4.50 s (33.00 s in the full replay), the 7× inset shows 27.39° and 28.28°. The 0.89° difference is a single sample. The full replay cycles through the fingers. The replay is separate from the tests in [Table V](https://arxiv.org/pdf/2612.39492#page=7).
+- [Table III](https://arxiv.org/pdf/2612.39492#page=6) reports trial success on 15 unseen objects in simulation. The transfer evaluation uses separately selected checkpoints after additional training.
+- [Table VI](https://arxiv.org/pdf/2612.39492#page=8) reports 170 successful trials out of 180 on the real hand. Each trial requires at least three consecutive goals and no drop in 20 seconds.
 - The gallery shows 105 selected turns across nine objects. The excerpts run at recorded speed and omit unsuccessful or ambiguous attempts. Adjacent turns from the same take stay together. The two camera streams are aligned at target changes. Both views share the side-view target. Its border turns green when the tracker reports that the object reached the target. These examples do not estimate a success rate.
 
 The film ends with a synchronized overhead inset and one side-view target for each grasp. The long gallery videos follow the same layout. The Loop button controls replay. With reduced motion enabled, previews stay still until started and replay defaults to off.
