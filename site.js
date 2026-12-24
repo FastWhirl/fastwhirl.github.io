@@ -87,6 +87,9 @@ all('[data-step]').forEach(button => button.onclick = () => {
   $('#concept-caption').textContent = captions[key];
   syncClips();
 });
+$('[data-method="contact"]').onclick = () => {
+  $('[data-step="contact"]').click();
+};
 let current = -1;
 const repeat = $('#repeat');
 let repeatTimer;
@@ -157,16 +160,17 @@ dialog.onclose = () => {
 };
 
 const chart = $('#chart'), reading = $('#reading');
+const sphereProtocol = $('#protocol').textContent;
 let task = 'sphere';
 function setTask(key) {
   task = key;
   const one = key === 'sphere';
   choose('[data-task]', all('[data-task]').find(b => b.dataset.task === key));
-  $('#task-name').textContent = one ? 'Single object' : 'Multi-object';
+  $('#task-name').textContent = one ? 'Training on a sphere' : 'Multi-object training';
   $('#time').innerHTML = one ? '28.7 <span>min</span>' : '3.09 <span>h</span>';
   $('#protocol').textContent = one
-    ? 'A policy trains with one world model on a 65 mm sphere. The hand must hold each target orientation for 0.15 seconds.'
-    : 'Twin world models train one policy across shapes. Each goal requires a 0.50-second hold. The time shown is the mean of the first crossings in three runs.';
+    ? sphereProtocol
+    : 'Twin world models train one policy on ten objects. Each goal requires a 0.50-second hold. We measure the time to 90% goal success in each run, then average the three times.';
   $('#key-caption').textContent = one ? 'Single run' : 'Mean and range · 3 runs';
   $('#axis').textContent = one ? 'Training time (minutes)' : 'Training time (hours)';
   draw();
@@ -229,9 +233,14 @@ function draw() {
 new ResizeObserver(draw).observe(chart);
 draw();
 
-// Table IV. Strict three-hold success on unseen objects, in percent.
-const values = {all:[70.2,65.5,62.5],curved:[81.2,77.7,73],faceted:[66.1,63.9,61.8],complex:[63.1,54.8,52.9]};
-const names = ['FastWhirl','Single world model','Twins without local geometry'];
+// Preprint, Table III. SR >= 3 on 15 held-out objects in simulation, in percent.
+const values = {
+  all:     [70.9, 64.1, 62.9, 49.1],
+  curved:  [80.2, 74.7, 72.8, 58.1],
+  faceted: [70.2, 65.5, 63.8, 52.9],
+  complex: [62.3, 51.9, 52.1, 36.3]
+};
+const names = ['FastWhirl', 'Single world model', 'Without local geometry', 'Without gradient conditioning'];
 const rows = names.map(name => {
   const row = document.createElement('div');
   row.className='bar-row';

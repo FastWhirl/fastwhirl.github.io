@@ -4,7 +4,7 @@ Full code for policy training and system identification
 https://github.com/JiajuYin/FastWhirl
 Clone with --recurse-submodules to include RevoSysID. Repository permissions apply.
 
-In the film, the nine physical objects are grouped by shape. All physical object shots use the side camera and its own target inset. A green border marks a tracker-confirmed arrival at one target. These selected turns are shown at recorded speed. A complete hardware trial lasts up to 20 s and requires at least three consecutive goals and no drop. The clips illustrate individual goals only.
+In the film, the nine physical objects are grouped by shape. The closing sequence pairs each side view with the synchronized overhead recording. Each pair shares one goal, projected from the side. The twelve-sided die uses the original mesh, face numbers and recorded target projections, with face colors adjusted for the lighting of the side camera. A green border marks a tracker-confirmed arrival at one target. These selected turns are shown at recorded speed. A complete hardware trial lasts up to 20 s and requires at least three consecutive goals and no drop. The clips illustrate individual goals only.
 
 On one RTX 5090, the goal success rate in simulation first reached 90% after 28.7 minutes for a sphere using one world model and after 3.09 hours on average for multi-object training using twin world models (three seeds). These are training-window measurements. They exclude initialization, evaluation and hardware setup. The yellow camera illustrates a separate simulated rollout. The nine hardware demonstrations do not establish a time to deployment.
 
