@@ -12,7 +12,7 @@ FastWhirl learns to reorient objects in a five-fingered hand. The project page i
 
 ## Code
 
-The FastWhirl repository contains the training, evaluation and export scripts. Clone it with submodules to include the [RevoSysID](https://github.com/BrainCoTech/RevoSysID) fitting tools. Access to the training repository is managed separately.
+The FastWhirl repository contains the training, evaluation and export scripts. Clone it with submodules to include the [RevoSysID](https://github.com/BrainCoTech/RevoSysID) fitting tools.
 
 ```sh
 git clone --recurse-submodules https://github.com/JiajuYin/FastWhirl.git
