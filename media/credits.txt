@@ -3,6 +3,8 @@ FastWhirl: Accelerating and Stabilizing Policy Learning for In-Hand Manipulation
 Project page
 https://fastwhirl.github.io/
 
+The homepage opens with an illustrative render of the yellow toy camera in the silver Revo3 hand, from the same simulation trajectory as the paper teaser (environment 272). The loop includes a cut between two grasps. The grid preview combines nine excerpts at recorded speed and holds their final frames briefly. Selecting an object opens the full multi-view edit. Watch film opens the V36 project film.
+
 The multi-view montage pairs each main side view with an overhead inset from the same physical trial. Each pair shares one target pose from the side camera. The camera timelines are aligned at recorded target changes and interpolated between them. They do not share a hardware clock. The twelve-sided die uses the original mesh, face numbers and recorded target projections, with face colors adjusted for the lighting of the side camera. A green border marks a tracker-confirmed arrival at one target. These selected turns are shown at recorded speed. A complete hardware trial lasts up to 20 s and requires at least three consecutive goals and no drop. The clips illustrate individual goals only.
 
 On one RTX 5090, the goal success rate in simulation first reached 90% after 28.7 minutes for a sphere using one world model and after 3.09 hours on average for multi-object training using twin world models (three seeds). These are training-window measurements. They exclude initialization, evaluation and hardware setup. The yellow camera illustrates a separate simulated rollout. The nine hardware demonstrations do not establish a time to deployment.

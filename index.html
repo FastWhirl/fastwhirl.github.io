@@ -27,10 +27,11 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="preload" href="media/film.webp?v=36" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="preload" href="media/hero.webp?v=37" as="image" fetchpriority="high">
+  <link rel="preload" href="media/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=37">
   <script src="curves.js" defer></script>
-  <script src="site.js?v=36" defer></script>
+  <script src="site.js?v=37" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -66,10 +67,8 @@
       <a class="btn white" href="FastWhirl.pdf?v=86d51b1" target="_blank" rel="noopener" title="Open the nine-page preprint (PDF)"><svg><use href="#pdf"/></svg>Paper<svg class="out"><use href="#arrow"/></svg></a>
     </div>
     <figure class="showreel">
-      <a data-film href="media/film.mp4?v=36" aria-label="Watch the complete 72-second film with sound">
-        <video id="opening" width="1280" height="720" muted playsinline loop preload="none" src="media/opening.mp4?v=36" poster="media/film.webp?v=36" aria-hidden="true"></video>
-      </a>
-      <button class="round" id="toggle-opening" aria-label="Pause preview"><svg><use href="#pause"/></svg></button>
+      <video id="opening" width="1024" height="768" muted playsinline loop preload="none" poster="media/hero.webp?v=37" data-src="media/hero.mp4?v=37" data-small="media/hero-small.mp4?v=37" aria-label="A simulated Revo3 hand turns a yellow toy camera"></video>
+      <button class="round" id="toggle-opening" aria-label="Pause simulation"><svg><use href="#pause"/></svg></button>
     </figure>
     <p class="hero-fact"><a href="#results" data-go="sphere">90% goal success</a> on a simulated sphere after 28.7 minutes of training.</p>
   </section>
@@ -110,45 +109,38 @@
     <div class="wrap">
       <div class="heading">
         <div><span class="eyebrow">Real-world demos</span><h2>In-hand reorientation</h2></div>
-        <button class="round" id="toggle-grid" aria-label="Pause all demonstrations"><svg><use href="#pause"/></svg></button>
+        <button class="round" id="toggle-grid" aria-label="Pause demonstrations"><svg><use href="#pause"/></svg></button>
       </div>
       <p class="lead">A single policy trained in simulation reorients nine new objects on the Revo3 hand. It succeeded in <a class="trial-result" href="FastWhirl.pdf?v=86d51b1#page=8" target="_blank" rel="noopener">170 of 180 trials (94.4%) <svg class="out"><use href="#arrow"/></svg></a>. Success required reaching three consecutive targets and keeping the object in hand for 20 seconds.</p>
       <p class="gallery-guide">Select an object to see both views with one shared target. A <strong class="reached">green border</strong> marks one target reached.</p>
       <div class="gallery" aria-label="Selected successful turns on the real hand">
+        <video id="mosaic" muted loop playsinline preload="none" aria-hidden="true" data-src="media/mosaic.mp4?v=37" data-small="media/mosaic-small.mp4?v=37"></video>
+        <noscript><picture><source media="(max-width:760px)" srcset="media/mosaic-small.webp?v=37"><img src="media/mosaic.webp?v=37" alt="Nine side views of the Revo3 hand" loading="lazy"></picture></noscript>
         <a class="trial" data-name="Globe" href="media/demos/globe.mp4?v=36" aria-label="View globe demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/globe.mp4?v=36" poster="media/grid/globe.webp?v=36"></video>
           <span>Globe<svg class="out"><use href="#arrow"/></svg></span>
         </a>
         <a class="trial" data-name="Daruma" href="media/demos/daruma.mp4?v=36" aria-label="View daruma demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/daruma.mp4?v=36" poster="media/grid/daruma.webp?v=36"></video>
           <span>Daruma<svg class="out"><use href="#arrow"/></svg></span>
         </a>
         <a class="trial" data-name="Walnut" href="media/demos/walnut.mp4?v=36" aria-label="View walnut demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/walnut.mp4?v=36" poster="media/grid/walnut.webp?v=36"></video>
           <span>Walnut<svg class="out"><use href="#arrow"/></svg></span>
         </a>
         <a class="trial" data-name="Camera" href="media/demos/camera.mp4?v=36" aria-label="View camera demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/camera.mp4?v=36" poster="media/grid/camera.webp?v=36"></video>
           <span>Camera<svg class="out"><use href="#arrow"/></svg></span>
         </a>
         <a class="trial" data-name="12-sided die" href="media/demos/dodecahedron.mp4?v=36" aria-label="View 12-sided die demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/dodecahedron.mp4?v=36" poster="media/grid/dodecahedron.webp?v=36"></video>
           <span>12-sided die<svg class="out"><use href="#arrow"/></svg></span>
         </a>
         <a class="trial" data-name="Six-sided die" href="media/demos/die.mp4?v=36" aria-label="View six-sided die demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/die.mp4?v=36" poster="media/grid/die.webp?v=36"></video>
           <span>Six-sided die<svg class="out"><use href="#arrow"/></svg></span>
         </a>
         <a class="trial" data-name="Bunny" href="media/demos/bunny.mp4?v=36" aria-label="View bunny demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/bunny.mp4?v=36" poster="media/grid/bunny.webp?v=36"></video>
           <span>Bunny<svg class="out"><use href="#arrow"/></svg></span>
         </a>
         <a class="trial" data-name="Duck" href="media/demos/duck.mp4?v=36" aria-label="View duck demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/duck.mp4?v=36" poster="media/grid/duck.webp?v=36"></video>
           <span>Duck<svg class="out"><use href="#arrow"/></svg></span>
         </a>
         <a class="trial" data-name="Turtle" href="media/demos/turtle.mp4?v=36" aria-label="View turtle demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/turtle.mp4?v=36" poster="media/grid/turtle.webp?v=36"></video>
           <span>Turtle<svg class="out"><use href="#arrow"/></svg></span>
         </a>
       </div>
@@ -172,7 +164,7 @@
         <p id="transfer-text" hidden>The world models guide training. The deployed policy uses the hand’s joint positions, recent actions and the current and target object poses to choose its next movement. <a href="#demos" class="text-link">Watch the real hand <svg class="out"><use href="#arrow"/></svg></a></p></div>
       </div>
       <figure class="illustration">
-        <div class="anim"><video id="concept" preload="none" muted loop playsinline poster="media/method/contact.webp?v=36" src="media/method/contact.mp4?v=36" aria-label="Hand–object world model with local contact geometry"></video>
+        <div class="anim"><video id="concept" preload="none" muted loop playsinline data-src="media/method/contact.mp4?v=37" aria-label="Hand–object world model with local contact geometry"></video>
         <button class="round" id="toggle-method" aria-label="Pause illustration"><svg><use href="#pause"/></svg></button></div>
         <figcaption id="concept-caption" aria-live="polite">The highlighted point on the fingertip is projected onto the camera’s collision hull.</figcaption>
       </figure>
@@ -190,7 +182,7 @@
       <p class="lead">The real and simulated hands followed the same commands without touching an object. Over the full 36.34-second replay, the root mean square error across 21 joints was <strong>0.424°</strong>. This replay is separate from the <a class="trial-result" href="FastWhirl.pdf?v=86d51b1#page=7" target="_blank" rel="noopener">tests in Table V <svg class="out"><use href="#arrow"/></svg></a>.</p>
       <figure class="id-figure">
         <a data-identification href="media/identification.mp4?v=36" class="id-screen" aria-label="Play the complete 36-second comparison of the real and simulated hands">
-          <video id="match" width="1920" height="1080" muted loop playsinline preload="none" src="media/method/dice.mp4?v=36" poster="media/method/dice.webp?v=36" aria-hidden="true"></video>
+          <video id="match" width="1920" height="1080" muted loop playsinline preload="none" data-src="media/method/dice.mp4?v=37" data-portrait="media/method/dice-portrait.mp4?v=36" aria-hidden="true"></video>
         </a>
         <figcaption>
           <button class="round" id="toggle-test" aria-label="Pause comparison"><svg><use href="#pause"/></svg></button>
@@ -275,14 +267,15 @@ bash scripts/run_fastwhirl.sh \
 </main>
 <footer class="wrap">
   <a class="brand" href="#top"><img src="mark.svg" width="29" height="29" alt="">FastWhirl</a>
-  <a href="media/credits.txt?v=36" target="_blank" rel="noopener">Media credits</a>
+  <a href="media/credits.txt?v=37" target="_blank" rel="noopener">Media credits</a>
   <a href="media/Inter-OFL.txt" target="_blank" rel="noopener">Font license</a>
   <a href="#top" class="top">Back to top <svg><use href="#down"/></svg></a>
 </footer>
 <dialog id="player" aria-labelledby="clip-name">
   <div class="player-head"><strong id="clip-name">FastWhirl</strong>
+  <select id="quality" aria-label="Film resolution" hidden><option value="720">720p</option><option value="1080">1080p</option></select>
   <button class="round" id="exit" aria-label="Close player" autofocus><svg><use href="#close"/></svg></button></div>
-  <video id="viewer" controls playsinline preload="none"></video>
+  <video id="viewer" controls playsinline preload="auto"></video>
   <div class="player-foot" id="paging"><button id="prev"><svg><use href="#left"/></svg>Previous</button><span id="position"></span><button id="repeat" aria-pressed="true" aria-label="Loop this demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 2 4 4-4 4M4 11V9a3 3 0 0 1 3-3h13M8 22l-4-4 4-4m12-1v2a3 3 0 0 1-3 3H4"/></svg>Loop</button><button id="next">Next<svg><use href="#right"/></svg></button></div>
 </dialog>
 </body>

@@ -17,68 +17,95 @@ const dialog = $('#player'), viewer = $('#viewer');
 const trials = all('.trial'), concept = $('#concept');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const phone = matchMedia('(max-width: 600px) and (orientation: portrait)');
-const visible = new Set();
+const compact = matchMedia('(max-width: 760px)');
 const autoPlay = () => !reduce.matches && !navigator.connection?.saveData;
-const labels = { opening: 'preview', grid: 'all demonstrations', method: 'illustration', test: 'comparison' };
-const motion = Object.fromEntries(Object.keys(labels).map(key => [key, autoPlay()]));
-const galleryClips = all('.trial video');
-const clips = new Map([[$('#opening'),'opening'], [concept,'method'], [$('#match'),'test'],
-  ...galleryClips.map(clip => [clip,'grid'])]);
-const replayTimers = new Map();
-// Let the last decoded frame remain visible before a preview starts over.
-// The clips themselves contain only the original, moving camera frames.
-function waitForReplay(clip) {
-  if (replayTimers.has(clip)) return;
-  replayTimers.set(clip, setTimeout(() => {
-    replayTimers.delete(clip);
-    if (motion.grid && !document.hidden && !dialog.open && visible.has(clip) && clip.ended) {
-      clip.currentTime = 0;
-      clip.play().catch(() => {});
-    }
-  }, 1450));
+const previews = [
+  { video: $('#opening'), key: 'opening', label: 'simulation' },
+  { video: $('#mosaic'), key: 'grid', label: 'demonstrations' },
+  { video: concept, key: 'method', label: 'illustration' },
+  { video: $('#match'), key: 'test', label: 'comparison' }
+];
+const visible = new Set();
+const nearby = new Set();
+
+function sourceFor(video) {
+  const { src, small, portrait } = video.dataset;
+  if (small && compact.matches) return small;
+  if (portrait && phone.matches) return portrait;
+  return src;
 }
-galleryClips.forEach(clip => clip.addEventListener('ended', syncClips));
+function setMotion(item, enabled) {
+  item.enabled = enabled;
+  const button = $('#toggle-' + item.key);
+  button.querySelector('use').setAttribute('href', enabled ? '#pause' : '#play');
+  button.setAttribute('aria-label', (enabled ? 'Pause ' : 'Play ') + item.label);
+}
 function syncClips() {
-  for (const [clip, key] of clips) {
-    if (motion[key] && !document.hidden && !dialog.open && visible.has(clip)) {
-      clip.muted = true;
-      if (key === 'grid' && clip.ended) waitForReplay(clip);
-      else if (clip.paused) clip.play().catch(() => {});
+  for (const item of previews) {
+    const video = item.video;
+    const active = visible.has(video) && !document.hidden && !dialog.open;
+    if (!active || !item.enabled) video.pause();
+    if (!active && !nearby.has(video)) continue;
+    const src = sourceFor(video);
+    const poster = (item.key === 'opening' ? video.dataset.src : src).replace('.mp4', '.webp');
+    if (video.getAttribute('poster') !== poster) video.poster = poster;
+    if (video.hasAttribute('src') && video.getAttribute('src') !== src) {
+      video.removeAttribute('src');
+      video.load();
+    }
+    if (!active || !item.enabled) continue;
+    if (!video.hasAttribute('src')) video.src = src;
+    video.muted = true;
+    if (video.paused) video.play().catch(err => {
+      if (err.name === 'NotAllowedError') setMotion(item, false);
+    });
+  }
+}
+// Fetch only a still as a section approaches. A passing scroll should not
+// start several video downloads while moving to a distant anchor.
+const nearObserver = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (e.isIntersecting) nearby.add(e.target);
+    else nearby.delete(e.target);
+  }
+  syncClips();
+}, { rootMargin: '240px 0px' });
+const pending = new Map();
+const observer = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting, intersectionRatio } of entries) {
+    clearTimeout(pending.get(target));
+    pending.delete(target);
+    if (!isIntersecting || intersectionRatio < .05) {
+      visible.delete(target);
+    } else if (target.id === 'opening') {
+      visible.add(target);
     } else {
-      clearTimeout(replayTimers.get(clip));
-      replayTimers.delete(clip);
-      clip.pause();
+      pending.set(target, setTimeout(() => {
+        pending.delete(target);
+        visible.add(target);
+        syncClips();
+      }, 150));
     }
   }
-  for (const key of Object.keys(motion)) {
-    const toggle = $('#toggle-' + key), play = motion[key];
-    toggle.querySelector('use').setAttribute('href', play ? '#pause' : '#play');
-    toggle.setAttribute('aria-label', (play ? 'Pause ' : 'Play ') + labels[key]);
-  }
-}
-const observer = new IntersectionObserver(entries => {
-  for (const e of entries) {
-    if (e.isIntersecting) visible.add(e.target);
-    else visible.delete(e.target);
-  }
   syncClips();
-}, { threshold: 0.02 });
-clips.forEach((key, v) => observer.observe(v));
-Object.keys(motion).forEach(key => {
-  $('#toggle-' + key).onclick = () => { motion[key] = !motion[key]; syncClips(); };
-});
+}, { threshold: .05 });
+for (const item of previews) {
+  setMotion(item, autoPlay());
+  $('#toggle-' + item.key).onclick = () => {
+    setMotion(item, !item.enabled);
+    if (item.enabled && pending.has(item.video)) visible.add(item.video);
+    syncClips();
+  };
+  nearObserver.observe(item.video);
+  observer.observe(item.video);
+}
 document.addEventListener('visibilitychange', syncClips);
-reduce.addEventListener('change', () => { for (const key of Object.keys(motion)) motion[key] = autoPlay(); syncClips(); });
-syncClips();
-function sizeComparison() {
-  const file = phone.matches ? 'dice-portrait' : 'dice';
-  const match = $('#match');
-  match.poster = 'media/method/' + file + '.webp?v=36';
-  match.src = 'media/method/' + file + '.mp4?v=36';
+reduce.addEventListener('change', () => {
+  previews.forEach(item => setMotion(item, autoPlay()));
   syncClips();
-}
-if (phone.matches) sizeComparison();
-phone.addEventListener('change', sizeComparison);
+});
+compact.addEventListener('change', syncClips);
+phone.addEventListener('change', syncClips);
 const captions = {
   contact: $('#concept-caption').textContent,
   twins: 'Both models start from the same grasp. One policy controls both rollouts.',
@@ -93,9 +120,7 @@ all('[data-step]').forEach(button => button.onclick = () => {
   all('.method-list p').forEach(node => node.hidden = node.id !== key + '-text');
   concept.classList.toggle('letterbox', key === 'dice');
   concept.pause();
-  const revision = '?v=36';
-  concept.poster = 'media/method/' + key + '.webp' + revision;
-  concept.src = 'media/method/' + key + '.mp4' + revision;
+  concept.dataset.src = 'media/method/' + key + '.mp4?v=37';
   concept.setAttribute('aria-label', captions[key]);
   $('#concept-caption').textContent = captions[key];
   syncClips();
@@ -121,19 +146,34 @@ function scheduleRepeat() {
 viewer.addEventListener('ended', scheduleRepeat);
 document.addEventListener('visibilitychange', scheduleRepeat);
 viewer.addEventListener('play', () => clearTimeout(repeatTimer));
+const quality = $('#quality');
+const connection = navigator.connection;
+const lightFilm = compact.matches || connection?.saveData ||
+  ['slow-2g', '2g', '3g'].includes(connection?.effectiveType) || connection?.downlink < 7;
+quality.value = lightFilm ? '720' : '1080';
+function filmSource() {
+  const name = dialog.classList.contains('portrait') ? 'film-portrait' : 'film';
+  return 'media/' + name + (quality.value === '720' ? '-720.mp4?v=37' : '.mp4?v=36');
+}
+quality.onchange = () => {
+  const time = viewer.currentTime, paused = viewer.paused;
+  viewer.src = filmSource();
+  viewer.currentTime = time;
+  if (!paused) viewer.play().catch(() => {});
+};
 function play(index) {
   current = index;
   const demo = index >= 0, identification = index === -2;
   const link = demo ? trials[index] : $(identification ? '[data-identification]' : '[data-film]');
   const portrait = index === -1 && phone.matches;
-  const url = link.getAttribute('href');
-  const src = portrait ? url.replace('film.mp4', 'film-portrait.mp4') : url;
   dialog.classList.toggle('portrait', portrait);
+  quality.hidden = index !== -1;
+  const src = index === -1 ? filmSource() : link.getAttribute('href');
   $('#paging').hidden = !demo;
   $('#clip-name').textContent = demo ? trials[index].dataset.name + ' · Real robot' : identification ? 'DICE · 21-joint system identification' : 'FastWhirl · Project film';
   $('#position').textContent = demo ? (index + 1) + ' / ' + trials.length : '';
   viewer.pause();
-  viewer.poster = src.replace('.mp4', '.webp');
+  viewer.poster = src.replace('-720.mp4?v=37', '.mp4?v=36').replace('.mp4', '.webp');
   clearTimeout(repeatTimer);
   viewer.loop = false;
   viewer.muted = demo;

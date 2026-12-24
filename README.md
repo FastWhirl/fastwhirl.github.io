@@ -32,7 +32,9 @@ The film ends with a synchronized overhead inset and one side-view target for ea
 
 ## Media
 
-The full 72-second film uses the V36 landscape or portrait edit to match the screen when opened. Its silent opening preview runs for 11.8 seconds. The five method views follow the film from 00:18 to 00:48. The identification section uses the same comparison at 00:32 and links to the uninterrupted replay. The extended hardware gallery keeps the original camera timings and all 105 turns. The twelve-sided die uses the updated palette in all 15 target views.
+The opening loop uses a separate render of the yellow camera from simulated Revo3 trial 272. The real-world grid plays one composite preview, with individual full-length videos available on demand. The grid uses short continuous excerpts at recorded speed, briefly holding the final frame of each take. Each tile opens its original multi-view edit.
+
+Watch film plays the 72-second V36 landscape or portrait cut. The player offers 720p and 1080p, and defaults to 720p on small screens and slower connections when detected. The five method views follow the film from 00:18 to 00:48. The identification section uses the same comparison at 00:32 and links to the uninterrupted replay. The extended hardware gallery keeps the original camera timings and all 105 turns. The twelve-sided die uses the updated palette in all 15 target views.
 
 ## Website
 
