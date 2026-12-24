@@ -16,11 +16,14 @@ function choose(selector, button, attr = 'aria-pressed') {
 const dialog = $('#player'), viewer = $('#viewer');
 const trials = all('.trial'), concept = $('#concept');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const phone = matchMedia('(max-width: 600px) and (orientation: portrait)');
 const visible = new Set();
-const motion = { grid: !reduce.matches, method: !reduce.matches, test: !reduce.matches };
-const match = $('#match');
+const autoPlay = () => !reduce.matches && !navigator.connection?.saveData;
+const labels = { opening: 'preview', grid: 'all demonstrations', method: 'illustration', test: 'comparison' };
+const motion = Object.fromEntries(Object.keys(labels).map(key => [key, autoPlay()]));
 const galleryClips = all('.trial video');
-const clips = [...galleryClips, concept, match];
+const clips = new Map([[$('#opening'),'opening'], [concept,'method'], [$('#match'),'test'],
+  ...galleryClips.map(clip => [clip,'grid'])]);
 const replayTimers = new Map();
 // Let the last decoded frame remain visible before a preview starts over.
 // The clips themselves contain only the original, moving camera frames.
@@ -36,8 +39,7 @@ function waitForReplay(clip) {
 }
 galleryClips.forEach(clip => clip.addEventListener('ended', syncClips));
 function syncClips() {
-  for (const clip of clips) {
-    const key = clip === concept ? 'method' : clip === match ? 'test' : 'grid';
+  for (const [clip, key] of clips) {
     if (motion[key] && !document.hidden && !dialog.open && visible.has(clip)) {
       clip.muted = true;
       if (key === 'grid' && clip.ended) waitForReplay(clip);
@@ -51,7 +53,7 @@ function syncClips() {
   for (const key of Object.keys(motion)) {
     const toggle = $('#toggle-' + key), play = motion[key];
     toggle.querySelector('use').setAttribute('href', play ? '#pause' : '#play');
-    toggle.setAttribute('aria-label', (play ? 'Pause ' : 'Play ') + (key === 'grid' ? 'all demonstrations' : key === 'test' ? 'comparison' : 'illustration'));
+    toggle.setAttribute('aria-label', (play ? 'Pause ' : 'Play ') + labels[key]);
   }
 }
 const observer = new IntersectionObserver(entries => {
@@ -61,35 +63,43 @@ const observer = new IntersectionObserver(entries => {
   }
   syncClips();
 }, { threshold: 0.02 });
-clips.forEach(v => observer.observe(v));
+clips.forEach((key, v) => observer.observe(v));
 Object.keys(motion).forEach(key => {
   $('#toggle-' + key).onclick = () => { motion[key] = !motion[key]; syncClips(); };
 });
 document.addEventListener('visibilitychange', syncClips);
-reduce.addEventListener('change', () => { motion.grid = motion.method = motion.test = !reduce.matches; syncClips(); });
+reduce.addEventListener('change', () => { for (const key of Object.keys(motion)) motion[key] = autoPlay(); syncClips(); });
 syncClips();
+function sizeComparison() {
+  const file = phone.matches ? 'dice-portrait' : 'dice';
+  const match = $('#match');
+  match.poster = 'media/method/' + file + '.webp?v=36';
+  match.src = 'media/method/' + file + '.mp4?v=36';
+  syncClips();
+}
+if (phone.matches) sizeComparison();
+phone.addEventListener('change', sizeComparison);
 const captions = {
-  twins: 'Two simulated grasps illustrate the branches of the shared policy.',
-  contact: 'A fingertip approaches the surface of the camera’s collision model.',
-  dice: 'Each row shows the measured and simulated angles of one finger and the difference between them.'
+  contact: $('#concept-caption').textContent,
+  twins: 'Both models start from the same grasp. One policy controls both rollouts.',
+  dice: 'The solid line shows the measured thumb angle. The dashed line shows the simulation.',
+  multi: 'The display includes both training objects and objects reserved for testing.',
+  transfer: 'The duck and Daruma clips show separate simulated and real trials.'
 };
 all('[data-step]').forEach(button => button.onclick = () => {
   const key = button.dataset.step;
   if (button.getAttribute('aria-expanded') === 'true') return;
   choose('[data-step]', button, 'aria-expanded');
   all('.method-list p').forEach(node => node.hidden = node.id !== key + '-text');
-  concept.parentElement.classList.toggle('contact', key === 'contact');
+  concept.classList.toggle('letterbox', key === 'dice');
   concept.pause();
-  const revision = key === 'dice' ? '?v=28' : '';
+  const revision = '?v=36';
   concept.poster = 'media/method/' + key + '.webp' + revision;
   concept.src = 'media/method/' + key + '.mp4' + revision;
   concept.setAttribute('aria-label', captions[key]);
   $('#concept-caption').textContent = captions[key];
   syncClips();
 });
-$('[data-method="contact"]').onclick = () => {
-  $('[data-step="contact"]').click();
-};
 let current = -1;
 const repeat = $('#repeat');
 let repeatTimer;
@@ -114,12 +124,16 @@ viewer.addEventListener('play', () => clearTimeout(repeatTimer));
 function play(index) {
   current = index;
   const demo = index >= 0, identification = index === -2;
-  const src = demo ? trials[index].getAttribute('href') : $(identification ? '[data-identification]' : '[data-film]').getAttribute('href');
+  const link = demo ? trials[index] : $(identification ? '[data-identification]' : '[data-film]');
+  const portrait = index === -1 && phone.matches;
+  const url = link.getAttribute('href');
+  const src = portrait ? url.replace('film.mp4', 'film-portrait.mp4') : url;
+  dialog.classList.toggle('portrait', portrait);
   $('#paging').hidden = !demo;
   $('#clip-name').textContent = demo ? trials[index].dataset.name + ' · Real robot' : identification ? 'DICE · 21-joint system identification' : 'FastWhirl · Project film';
   $('#position').textContent = demo ? (index + 1) + ' / ' + trials.length : '';
   viewer.pause();
-  viewer.poster = identification ? match.poster : src.replace('.mp4', '.webp');
+  viewer.poster = src.replace('.mp4', '.webp');
   clearTimeout(repeatTimer);
   viewer.loop = false;
   viewer.muted = demo;
@@ -170,7 +184,7 @@ function setTask(key) {
   $('#time').innerHTML = one ? '28.7 <span>min</span>' : '3.09 <span>h</span>';
   $('#protocol').textContent = one
     ? sphereProtocol
-    : 'Twin world models train one policy on ten objects. Each goal requires a 0.50-second hold. We measure the time to 90% goal success in each run, then average the three times.';
+    : 'Twin world models train one policy across multiple objects. Each goal requires a 0.50-second hold. We measure the time to 90% goal success in each run, then average the three times.';
   $('#key-caption').textContent = one ? 'Single run' : 'Mean and range · 3 runs';
   $('#axis').textContent = one ? 'Training time (minutes)' : 'Training time (hours)';
   draw();
@@ -257,18 +271,25 @@ function updateBars(){
 }
 $('#group').onchange=updateBars;
 updateBars();
-let resetCopy;
-$('#copy').onclick=async () => {
-  const entry=$('#entry'), label=$('#copy span');
-  let ok=false;
-  try{await navigator.clipboard.writeText(entry.textContent);ok=true;}
-  catch {
-    const range=document.createRange(),sel=getSelection();
-    range.selectNodeContents(entry);sel.removeAllRanges();sel.addRange(range);
-    try {ok=document.execCommand('copy');} catch {}
-    if(ok)sel.removeAllRanges();
-  }
-  label.textContent=ok?'Copied':'Text selected';
-  clearTimeout(resetCopy);
-  resetCopy=setTimeout(()=>label.textContent='Copy',2200);
-};
+all('[data-copy]').forEach(button => {
+  let resetCopy;
+  const label = button.querySelector('span'), initial = label.textContent;
+  button.onclick = async () => {
+    const entry = document.getElementById(button.dataset.copy);
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(entry.textContent);
+      ok = true;
+    } catch {
+      const range = document.createRange(), selection = getSelection();
+      range.selectNodeContents(entry);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try { ok = document.execCommand('copy'); } catch {}
+      if (ok) selection.removeAllRanges();
+    }
+    label.textContent = ok ? 'Copied' : 'Text selected';
+    clearTimeout(resetCopy);
+    resetCopy = setTimeout(() => label.textContent = initial, 2200);
+  };
+});

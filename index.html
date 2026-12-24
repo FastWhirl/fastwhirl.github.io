@@ -27,12 +27,14 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=28">
+  <link rel="preload" href="media/film.webp?v=36" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=36">
   <script src="curves.js" defer></script>
-  <script src="site.js?v=28" defer></script>
+  <script src="site.js?v=36" defer></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
   <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -43,53 +45,53 @@
   <symbol id="pdf" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v7h7M8 13h8m-8 4h6"/></symbol>
   <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
 </svg>
-<a class="skip" href="#demos">Skip to demonstrations</a>
+<a class="skip" href="#intro">Skip to content</a>
 <div class="opening">
   <header class="wrap mast">
     <a class="brand" href="#top"><img src="mark.svg" width="35" height="35" alt="">FastWhirl</a>
     <nav id="nav" aria-label="On this page">
-      <a href="#demos">Demos</a><a href="#method">Method</a><a href="#identification">Identification</a><a href="#results">Results</a><a href="#citation">Citation</a>
+      <a href="#demos">Demos</a><a href="#method">Method</a><a href="#identification">Identification</a><a href="#results">Results</a><a href="#paper">Paper</a>
     </nav>
-    <a class="code" href="https://github.com/JiajuYin/FastWhirl" rel="noopener noreferrer" target="_blank" aria-label="Code on GitHub" title="View FastWhirl on GitHub"><svg><use href="#github"/></svg>Code<svg class="out"><use href="#arrow"/></svg></a>
+    <a class="code" href="https://github.com/JiajuYin/FastWhirl" rel="noopener noreferrer" target="_blank" aria-label="Code on GitHub" title="View FastWhirl on GitHub"><svg><use href="#github"/></svg>GitHub<svg class="out"><use href="#arrow"/></svg></a>
     <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
   </header>
 </div>
 <main>
-  <div class="intro">
-    <section class="wrap hero" aria-label="FastWhirl project">
-      <div class="hero-copy">
-        <a class="compute" href="#results" data-go="sphere">Training on <strong>one RTX 5090</strong></a>
-        <h1><span class="wordmark">Fast<em>Whirl</em><span class="sr-only">:</span></span>
-          <span class="subtitle">Accelerating and Stabilizing <span>Policy Learning for <b>In-Hand</b> Manipulation</span></span></h1>
-        <div class="authors" aria-label="Authors">
-          <span>Jiaju Yin<sup>1,2,∗</sup></span>
-          <span>Ke Zhang<sup>1,2,∗</sup></span>
-          <span>Jie Tan<sup>2</sup></span>
-          <span>Lixin Xu<sup>1,2</sup></span>
-          <span>Renjing Xu<sup>1,†</sup></span>
-        </div>
-        <div class="affiliations">
-          <span><sup>1</sup>The Hong Kong University of Science and Technology (Guangzhou)</span>
-          <span><sup>2</sup>BrainCo</span>
-        </div>
-        <div class="author-notes">
-          <span><sup>∗</sup>Equal contribution</span>
-          <span><sup>†</sup>Corresponding author</span>
-        </div>
-        <div class="actions">
-          <a class="btn blue" data-film href="media/film.mp4?v=28-open"><svg><use href="#play"/></svg>Watch video <span>1:12</span></a>
-          <a class="btn white" href="FastWhirl.pdf?v=86d51b1" target="_blank" rel="noopener" title="Open the nine-page preprint (PDF)"><svg><use href="#pdf"/></svg>Paper <span>PDF</span><svg class="out"><use href="#arrow"/></svg></a>
-          <a class="btn white repo" href="https://github.com/JiajuYin/FastWhirl" target="_blank" rel="noopener noreferrer" aria-label="FastWhirl on GitHub" title="View FastWhirl on GitHub"><svg><use href="#github"/></svg>GitHub<svg class="out"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-      <figure class="hero-art">
-        <a class="contact-link" href="#method" data-method="contact">
-          <img id="grasp" src="media/contact.webp" width="1710" height="1088" fetchpriority="high" alt="A Revo3 hand holds a toy camera. Two close-ups show how the fingertips meet its surface.">
-          <span>Local contact geometry <svg><use href="#down"/></svg></span>
-        </a>
-      </figure>
-    </section>
-  </div>
+  <section class="wrap hero" id="intro" aria-labelledby="headline">
+    <h1 id="headline">In-hand manipulation <span>in 30 minutes.</span></h1>
+    <p class="hero-note">One RTX 5090. One command to train and export a policy for Revo3.</p>
+    <div class="actions">
+      <a class="btn blue" href="#quickstart">Quick start<svg><use href="#down"/></svg></a>
+      <a class="btn white" data-film href="media/film.mp4?v=36"><svg><use href="#play"/></svg>Watch film <span>1:12</span></a>
+      <a class="btn white" href="FastWhirl.pdf?v=86d51b1" target="_blank" rel="noopener" title="Open the nine-page preprint (PDF)"><svg><use href="#pdf"/></svg>Paper<svg class="out"><use href="#arrow"/></svg></a>
+    </div>
+    <figure class="showreel">
+      <a data-film href="media/film.mp4?v=36" aria-label="Watch the complete 72-second film with sound">
+        <video id="opening" width="1280" height="720" muted playsinline loop preload="none" src="media/opening.mp4?v=36" poster="media/film.webp?v=36" aria-hidden="true"></video>
+      </a>
+      <button class="round" id="toggle-opening" aria-label="Pause preview"><svg><use href="#pause"/></svg></button>
+    </figure>
+    <p class="hero-fact"><a href="#results" data-go="sphere">90% goal success</a> on a simulated sphere after 28.7 minutes of training.</p>
+  </section>
+  <section class="wrap paper" id="paper" aria-labelledby="paper-title">
+    <h2 id="paper-title"><a href="FastWhirl.pdf?v=86d51b1" target="_blank" rel="noopener"><b>FastWhirl</b>: Accelerating and Stabilizing Policy Learning for In-Hand Manipulation</a></h2>
+    <div class="authors" aria-label="Authors">
+      <span>Jiaju Yin<sup>1,2,∗</sup></span>
+      <span>Ke Zhang<sup>1,2,∗</sup></span>
+      <span>Jie Tan<sup>2</sup></span>
+      <span>Lixin Xu<sup>1,2</sup></span>
+      <span>Renjing Xu<sup>1,†</sup></span>
+    </div>
+    <div class="affiliations">
+      <span><sup>1</sup>The Hong Kong University of Science and Technology (Guangzhou)</span>
+      <span><sup>2</sup>BrainCo</span>
+    </div>
+    <div class="author-notes">
+      <span><sup>∗</sup>Equal contribution</span>
+      <span><sup>†</sup>Corresponding author</span>
+    </div>
+    <a class="text-link" href="#citation">Cite this work <svg><use href="#down"/></svg></a>
+  </section>
   <section class="wrap speed" aria-label="Training and system identification results">
     <a href="#results" data-go="sphere">
       <h2>Training on a sphere</h2><strong>28.7 <span>min</span></strong>
@@ -110,47 +112,47 @@
         <div><span class="eyebrow">Real-world demos</span><h2>In-hand reorientation</h2></div>
         <button class="round" id="toggle-grid" aria-label="Pause all demonstrations"><svg><use href="#pause"/></svg></button>
       </div>
-      <p class="lead">One policy trained in simulation reorients nine new objects on the Revo3 hand. The paper reports <a class="trial-result" href="FastWhirl.pdf?v=86d51b1#page=8" target="_blank" rel="noopener">170 successful trials out of 180 (94.4%) <svg class="out"><use href="#arrow"/></svg></a>. In each successful trial, the hand reached at least three targets in a row without dropping the object during the 20-second trial.</p>
-      <p class="gallery-guide">Select an object for both camera views. A <strong class="reached">green border</strong> marks one target reached.</p>
+      <p class="lead">A single policy trained in simulation reorients nine new objects on the Revo3 hand. It succeeded in <a class="trial-result" href="FastWhirl.pdf?v=86d51b1#page=8" target="_blank" rel="noopener">170 of 180 trials (94.4%) <svg class="out"><use href="#arrow"/></svg></a>. Success required reaching three consecutive targets and keeping the object in hand for 20 seconds.</p>
+      <p class="gallery-guide">Select an object to see both views with one shared target. A <strong class="reached">green border</strong> marks one target reached.</p>
       <div class="gallery" aria-label="Selected successful turns on the real hand">
-        <a class="trial" data-name="Globe" href="media/demos/globe.mp4?v=24" aria-label="View globe demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/globe.mp4?v=24" poster="media/grid/globe.webp?v=24"></video>
+        <a class="trial" data-name="Globe" href="media/demos/globe.mp4?v=36" aria-label="View globe demonstration">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/globe.mp4?v=36" poster="media/grid/globe.webp?v=36"></video>
           <span>Globe<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Daruma" href="media/demos/daruma.mp4?v=24" aria-label="View daruma demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/daruma.mp4?v=24" poster="media/grid/daruma.webp?v=24"></video>
+        <a class="trial" data-name="Daruma" href="media/demos/daruma.mp4?v=36" aria-label="View daruma demonstration">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/daruma.mp4?v=36" poster="media/grid/daruma.webp?v=36"></video>
           <span>Daruma<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Walnut" href="media/demos/walnut.mp4?v=24" aria-label="View walnut demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/walnut.mp4?v=24" poster="media/grid/walnut.webp?v=24"></video>
+        <a class="trial" data-name="Walnut" href="media/demos/walnut.mp4?v=36" aria-label="View walnut demonstration">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/walnut.mp4?v=36" poster="media/grid/walnut.webp?v=36"></video>
           <span>Walnut<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Camera" href="media/demos/camera.mp4?v=24" aria-label="View camera demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/camera.mp4?v=24" poster="media/grid/camera.webp?v=24"></video>
+        <a class="trial" data-name="Camera" href="media/demos/camera.mp4?v=36" aria-label="View camera demonstration">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/camera.mp4?v=36" poster="media/grid/camera.webp?v=36"></video>
           <span>Camera<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="12-sided die" href="media/demos/dodecahedron.mp4?v=24" aria-label="View 12-sided die demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/dodecahedron.mp4?v=24" poster="media/grid/dodecahedron.webp?v=24"></video>
+        <a class="trial" data-name="12-sided die" href="media/demos/dodecahedron.mp4?v=36" aria-label="View 12-sided die demonstration">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/dodecahedron.mp4?v=36" poster="media/grid/dodecahedron.webp?v=36"></video>
           <span>12-sided die<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Six-sided die" href="media/demos/die.mp4?v=24" aria-label="View six-sided die demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/die.mp4?v=24" poster="media/grid/die.webp?v=24"></video>
+        <a class="trial" data-name="Six-sided die" href="media/demos/die.mp4?v=36" aria-label="View six-sided die demonstration">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/die.mp4?v=36" poster="media/grid/die.webp?v=36"></video>
           <span>Six-sided die<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Bunny" href="media/demos/bunny.mp4?v=24" aria-label="View bunny demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/bunny.mp4?v=24" poster="media/grid/bunny.webp?v=24"></video>
+        <a class="trial" data-name="Bunny" href="media/demos/bunny.mp4?v=36" aria-label="View bunny demonstration">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/bunny.mp4?v=36" poster="media/grid/bunny.webp?v=36"></video>
           <span>Bunny<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Duck" href="media/demos/duck.mp4?v=24" aria-label="View duck demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/duck.mp4?v=24" poster="media/grid/duck.webp?v=24"></video>
+        <a class="trial" data-name="Duck" href="media/demos/duck.mp4?v=36" aria-label="View duck demonstration">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/duck.mp4?v=36" poster="media/grid/duck.webp?v=36"></video>
           <span>Duck<svg class="out"><use href="#arrow"/></svg></span>
         </a>
-        <a class="trial" data-name="Turtle" href="media/demos/turtle.mp4?v=24" aria-label="View turtle demonstration">
-          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/turtle.mp4?v=24" poster="media/grid/turtle.webp?v=24"></video>
+        <a class="trial" data-name="Turtle" href="media/demos/turtle.mp4?v=36" aria-label="View turtle demonstration">
+          <video width="768" height="556" playsinline muted preload="none" aria-hidden="true" src="media/grid/turtle.mp4?v=36" poster="media/grid/turtle.webp?v=36"></video>
           <span>Turtle<svg class="out"><use href="#arrow"/></svg></span>
         </a>
       </div>
-      <div class="gallery-foot"><span>Selected successful turns · Recorded speed · Enhanced footage</span><a data-film href="media/film.mp4?v=28-open"><svg><use href="#play"/></svg>Watch the full film</a></div>
+      <div class="gallery-foot"><span>Selected successful turns · Recorded speed · Enhanced footage</span><a data-film href="media/film.mp4?v=36"><svg><use href="#play"/></svg>Watch the full film</a></div>
     </div>
   </section>
   <section class="wrap section" id="method">
@@ -158,17 +160,21 @@
     <p class="lead">A world model predicts how a finger movement will turn the object. FastWhirl uses these predictions to train the policy in simulation. On the robot, only the policy runs.</p>
     <div class="method-body">
       <div class="method-list">
-        <div><button data-step="twins" aria-expanded="true" aria-controls="twins-text"><span>01</span>Twin world models</button>
-        <p id="twins-text">Two models predict what happens from the same grasp. If only one predicts a slip, the same policy can respond differently in the two rollouts. Giving the lower return more weight limits the influence of an overly optimistic prediction.</p></div>
-        <div><button data-step="contact" aria-expanded="false" aria-controls="contact-text"><span>02</span>Local contact geometry</button>
-        <p id="contact-text" hidden>As the fingers roll over an edge, the points closest to the object change. At each predicted step, the hand–object model updates the distances and relative velocities at 30 points on the hand. We clip gradients at each step to keep abrupt changes in contact from disrupting training.</p></div>
+        <div><button data-step="contact" aria-expanded="true" aria-controls="contact-text"><span>01</span>Hand–object world model</button>
+        <p id="contact-text">The model tracks 30 points on the hand. At each predicted step it updates their distance and velocity relative to the object. Clipping gradients at each step keeps sudden contact changes from disrupting training. <a href="media/contact.webp" class="text-link" target="_blank" rel="noopener">See the contact geometry <svg class="out"><use href="#arrow"/></svg></a></p></div>
+        <div><button data-step="twins" aria-expanded="false" aria-controls="twins-text"><span>02</span>Twin world models</button>
+        <p id="twins-text" hidden>Two models predict how the same grasp will evolve. If one predicts a slip, the shared policy can respond to it. Giving the lower return more weight limits the influence of an overly optimistic prediction.</p></div>
         <div><button data-step="dice" aria-expanded="false" aria-controls="dice-text"><span>03</span>System identification</button>
-        <p id="dice-text" hidden>DICE uses motor currents and encoder readings to fit a model of each actuator. We replay the same commands on the hand and in simulation to check the fit. <a href="#identification" class="text-link">See the full test <svg><use href="#down"/></svg></a></p></div>
+        <p id="dice-text" hidden>DICE uses motor currents and encoder readings to fit a model of each actuator. We replay the same commands on the hand and in simulation to check the fit. <a href="#identification" class="text-link">Compare the two traces <svg><use href="#down"/></svg></a></p></div>
+        <div><button data-step="multi" aria-expanded="false" aria-controls="multi-text"><span>04</span>Multi-object training</button>
+        <p id="multi-text" hidden>The same policy learns to turn objects of different shapes and sizes. We evaluate it on objects it never handled in training. <a href="#results" class="text-link" data-go="multi">See the training curve <svg><use href="#down"/></svg></a></p></div>
+        <div><button data-step="transfer" aria-expanded="false" aria-controls="transfer-text"><span>05</span>From simulation to the robot</button>
+        <p id="transfer-text" hidden>The world models guide training. The deployed policy uses the hand’s joint positions, recent actions and the current and target object poses to choose its next movement. <a href="#demos" class="text-link">Watch the real hand <svg class="out"><use href="#arrow"/></svg></a></p></div>
       </div>
       <figure class="illustration">
-        <div class="anim"><video id="concept" preload="none" muted loop playsinline poster="media/method/twins.webp" src="media/method/twins.mp4" aria-label="Twin world model illustration"></video>
+        <div class="anim"><video id="concept" preload="none" muted loop playsinline poster="media/method/contact.webp?v=36" src="media/method/contact.mp4?v=36" aria-label="Hand–object world model with local contact geometry"></video>
         <button class="round" id="toggle-method" aria-label="Pause illustration"><svg><use href="#pause"/></svg></button></div>
-        <figcaption id="concept-caption" aria-live="polite">Two simulated grasps illustrate the branches of the shared policy.</figcaption>
+        <figcaption id="concept-caption" aria-live="polite">The highlighted point on the fingertip is projected onto the camera’s collision hull.</figcaption>
       </figure>
     </div>
   </section>
@@ -177,18 +183,18 @@
       <div class="id-head">
         <div>
           <span class="eyebrow">DICE · System identification</span>
-          <h2 id="id-title">Matching the real hand</h2>
+          <h2 id="id-title">How closely does simulation match?</h2>
         </div>
-        <a class="btn white" data-identification href="media/identification.mp4?v=28"><svg><use href="#play"/></svg>Watch the full test <span>36 s</span></a>
+        <a class="btn white" data-identification href="media/identification.mp4?v=36"><svg><use href="#play"/></svg>Full replay <span>36 s</span></a>
       </div>
-      <p class="lead">We sent the same commands to the real and simulated hands with no object in the palm. Over 36.34 seconds, the root mean square error across 21 joint angles was <strong>0.424°</strong>. This replay is separate from the <a class="trial-result" href="FastWhirl.pdf?v=86d51b1#page=7" target="_blank" rel="noopener">tests in Table V <svg class="out"><use href="#arrow"/></svg></a>.</p>
+      <p class="lead">The real and simulated hands followed the same commands without touching an object. Over the full 36.34-second replay, the root mean square error across 21 joints was <strong>0.424°</strong>. This replay is separate from the <a class="trial-result" href="FastWhirl.pdf?v=86d51b1#page=7" target="_blank" rel="noopener">tests in Table V <svg class="out"><use href="#arrow"/></svg></a>.</p>
       <figure class="id-figure">
-        <a data-identification href="media/identification.mp4?v=28" class="id-screen" aria-label="Play the complete 36-second comparison of the real and simulated hands">
-          <video id="match" width="1536" height="864" muted loop playsinline preload="none" src="media/method/dice.mp4?v=28" poster="media/method/dice.webp?v=28" aria-hidden="true"></video>
+        <a data-identification href="media/identification.mp4?v=36" class="id-screen" aria-label="Play the complete 36-second comparison of the real and simulated hands">
+          <video id="match" width="1920" height="1080" muted loop playsinline preload="none" src="media/method/dice.mp4?v=36" poster="media/method/dice.webp?v=36" aria-hidden="true"></video>
         </a>
         <figcaption>
           <button class="round" id="toggle-test" aria-label="Pause comparison"><svg><use href="#pause"/></svg></button>
-          <span>Each row compares one finger’s MCP angle on the <b class="real-key">real hand</b> (solid) and in <b class="sim-key">simulation</b> (dashed). The right column shows the difference in degrees.</span>
+          <span>The 7× inset shows the thumb joint at 4.50 s in this clip (33.00 s in the full replay). The <b class="real-key">measured angle</b> was 27.39° and the <b class="sim-key">simulated angle</b> was 28.28°, a difference of <strong>0.89°</strong>.</span>
           <a class="library" href="https://github.com/BrainCoTech/RevoSysID" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg>RevoSysID<svg class="out"><use href="#arrow"/></svg></a>
         </figcaption>
       </figure>
@@ -228,10 +234,35 @@
       </div>
     </div>
   </section>
+  <section class="wrap section quick" id="quickstart" aria-labelledby="start-title">
+    <div>
+      <span class="eyebrow">Quick start</span>
+      <h2 id="start-title">Train and export<br>in one command</h2>
+      <p>Follow the <a class="text-link" href="https://github.com/JiajuYin/FastWhirl#installation" target="_blank" rel="noopener">installation guide <svg class="out"><use href="#arrow"/></svg></a> first. Then run this in the FastWhirl directory to train on a sphere and export the policy as TorchScript.</p>
+      <p>Each run creates a new folder under <code>runs/</code>. Evaluate the policy before connecting it to a real hand.</p>
+      <a class="text-link" href="https://github.com/JiajuYin/FastWhirl#quick-start" target="_blank" rel="noopener">Multi-object instructions <svg class="out"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="terminal">
+      <div class="command-head"><span>Single object · Bash</span><button data-copy="command"><svg><use href="#copy-icon"/></svg><span aria-live="polite">Copy command</span></button></div>
+      <pre id="command" tabindex="0">run="runs/sphere_$(date +%s)" &amp;&amp; \
+bash scripts/run_fastwhirl.sh \
+  scripts/train.py \
+  --env_config \
+  configs/sphere/env_hold3.yaml \
+  --num_envs 1536 --wm_ensemble 1 \
+  --seed 42 --iterations 5000 \
+  --output_dir "$run" &amp;&amp; \
+  bash scripts/run_fastwhirl.sh \
+  scripts/export_actor.py \
+  "$run/latest.pt" \
+  "$run/actor_deploy.pt"</pre>
+      <p>This runs 5,000 iterations. The 28.7-minute benchmark measures time to 90% goal success, excluding setup, evaluation and export.</p>
+    </div>
+  </section>
   <section class="wrap section cite" id="citation">
     <div><span class="eyebrow">Citation</span><h2>BibTeX</h2><span class="draft">Preprint · 2026</span></div>
     <div class="bib">
-      <button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg><span aria-live="polite">Copy</span></button>
+      <button id="copy" data-copy="entry"><svg><use href="#copy-icon"/></svg><span aria-live="polite">Copy</span></button>
       <pre id="entry">@misc{yin2026fastwhirl,
   title  = {{FastWhirl}: Accelerating and Stabilizing Policy Learning for In-Hand Manipulation},
   author = {Yin, Jiaju and Zhang, Ke and Tan, Jie and Xu, Lixin and Xu, Renjing},
@@ -244,7 +275,7 @@
 </main>
 <footer class="wrap">
   <a class="brand" href="#top"><img src="mark.svg" width="29" height="29" alt="">FastWhirl</a>
-  <a href="media/credits.txt?v=28" target="_blank" rel="noopener">Media credits</a>
+  <a href="media/credits.txt?v=36" target="_blank" rel="noopener">Media credits</a>
   <a href="media/Inter-OFL.txt" target="_blank" rel="noopener">Font license</a>
   <a href="#top" class="top">Back to top <svg><use href="#down"/></svg></a>
 </footer>
